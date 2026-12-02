@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math10Nik | Asset Value Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#bfe8ff;--blue2:#dff4ff;--pink:#ffd3e3;--yellow:#fff0ae;--green:#c9f2d5;--ink:#26345f;--muted:#63718d;--white:#fff;--line:#9bc9e8;--shadow:0 7px 0 rgba(61,104,148,.13)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#dff5ff,#c7eaff 55%,#e9f7ff);color:var(--ink);font-family:'Nunito',Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+.pixel{font-family:'Press Start 2P',monospace;letter-spacing:-.5px}
+header{max-width:1100px;margin:0 auto;padding:22px 20px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:12px 'Press Start 2P',monospace;line-height:1.8}
+.brand span{color:#4b91c7}
+.top-tag{font-size:12px;font-weight:900;background:#fff9d9;border:2px solid #e5cb68;border-radius:999px;padding:7px 12px}
+main{max-width:1000px;margin:12px auto 50px;padding:0 18px}
+.screen{display:none}.screen.active{display:block}
+.panel{background:rgba(255,255,255,.94);border:3px solid var(--ink);border-radius:20px;padding:clamp(18px,4vw,34px);box-shadow:var(--shadow)}
+.hero{text-align:center;position:relative;overflow:hidden}
+.eyebrow{font:10px 'Press Start 2P',monospace;color:#4b91c7;line-height:1.9}
+h1{font:clamp(18px,3vw,28px)/1.65 'Press Start 2P',monospace;margin:18px 0 8px}
+h2{font:clamp(13px,2vw,17px)/1.8 'Press Start 2P',monospace;margin:10px 0 18px}
+h3{font:11px/1.8 'Press Start 2P',monospace;margin:0 0 14px}
+p{line-height:1.65}
+.hero-copy{max-width:680px;margin:0 auto 16px;font-weight:700}
+.mascot-wrap{display:flex;justify-content:center;margin:18px auto 22px}
+.mascot{width:168px;height:142px;image-rendering:pixelated;filter:drop-shadow(5px 6px 0 rgba(38,52,95,.12))}
+.pixel-label{font:9px/1.8 'Press Start 2P',monospace}
+.btn{border:3px solid var(--ink);border-radius:12px;padding:13px 18px;font-weight:900;color:var(--ink);background:var(--yellow);box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:.12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.btn.blue{background:var(--blue)}.btn.pink{background:var(--pink)}.btn.green{background:var(--green)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.note{background:#fff8d9;border:2px dashed #d9bd58;border-radius:12px;padding:13px 16px;text-align:left;margin:18px auto;max-width:800px;font-weight:700}
+.name-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:20px 0}
+.name-btn{border:2px solid #85b8d8;background:#eef9ff;color:var(--ink);border-radius:10px;padding:12px 8px;font-weight:900;cursor:pointer}
+.name-btn.selected{background:var(--pink);border:3px solid #d95d91;box-shadow:0 3px 0 #d95d91}
+.selected-line{text-align:center;font-weight:900;min-height:25px}
+.progress-wrap{background:#e7f1f8;border:2px solid #aacbe0;border-radius:999px;height:16px;overflow:hidden;margin:12px 0}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#8ecdf5,#f5aeca);transition:width .2s}
+.progress-text{font-weight:900;color:var(--muted);font-size:13px}
+.question-card{border:2px solid #b4d6e9;border-radius:15px;padding:17px;margin:15px 0;background:#fbfeff}
+.qnum{font:9px 'Press Start 2P',monospace;color:#4b91c7;margin-bottom:12px}
+.qtext{font-size:17px;font-weight:800;line-height:1.55;margin-bottom:12px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.option{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#f0f9ff;border:2px solid #c5dfee;border-radius:10px;padding:11px;cursor:pointer;font-weight:800}
+.option:has(input:checked){background:#ffe6ef;border-color:#db79a2}
+.option input{accent-color:#d95d91;margin-top:4px}
+.section-intro{background:#fff8d9;border-left:6px solid #e6c75c;padding:13px 16px;border-radius:8px;font-weight:700}
+.student-pill{display:inline-block;background:var(--pink);border:2px solid #d879a0;border-radius:999px;padding:7px 12px;font-weight:900;margin:0 0 12px}
+.scenario{background:#eaf7ff;border:2px solid #8fc5e7;border-radius:14px;padding:16px;font-weight:800;line-height:1.6;margin:16px 0}
+.part-heading{margin:24px 0 8px;padding:12px;background:#fff0b8;border:2px solid #e2c96d;border-radius:10px;font:10px/1.8 'Press Start 2P',monospace}
+.answer-field{width:100%;border:2px solid #b7d3e5;border-radius:9px;padding:11px;background:#fff;font-weight:800;color:var(--ink);margin-top:7px}
+textarea.answer-field{min-height:120px;resize:vertical}
+.numeric-item{padding:14px 0;border-bottom:1px dashed #b8d2e3;font-weight:800}
+.hint{font-size:13px;color:var(--muted);font-weight:700}
+.error{color:#b42355;font-weight:900;text-align:center;min-height:24px;margin-top:10px}
+.result-head{text-align:center;background:#e9f7ff;border:2px solid #9ac9e7;border-radius:14px;padding:20px}
+.score{font:clamp(25px,6vw,42px) 'Press Start 2P',monospace;color:#397fb2;margin:14px 0}
+.result-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}
+.meta{background:#f4fbff;border:2px solid #c2dceb;border-radius:10px;padding:12px}
+.meta b{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid #b8d2e3;padding:9px;text-align:left;vertical-align:top}
+th{background:#e6f5ff}
+.good{color:#167344;font-weight:900}.bad{color:#b42355;font-weight:900}.review{color:#8a6500;font-weight:900}
+.review-box{background:#fff8dc;border:2px dashed #d7bb54;border-radius:12px;padding:14px;margin:12px 0}
+.response-record{white-space:pre-wrap;font-size:13px}
+footer{text-align:center;color:#71809a;font-size:12px;font-weight:800;padding:15px}
+@media(max-width:620px){.options{grid-template-columns:1fr}.brand{font-size:9px}.panel{padding:17px}h1{font-size:17px}.qtext{font-size:15px}}
+@media print{body{background:white}.no-print,header,footer{display:none!important}main{max-width:none;margin:0;padding:0}.screen{display:none!important}#resultScreen{display:block!important}.panel{border:0;box-shadow:none;padding:0}.result-head{break-inside:avoid}table{font-size:11px}th,td{padding:5px}.response-record{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand">MATH10NIK <span>· MATH LAB</span></div><div class="top-tag">MathEd202</div></header>
+<main>
+<section id="titleScreen" class="screen active">
+ <div class="panel hero">
+  <div class="eyebrow">REAL-LIFE MATHEMATICS</div>
+  <h1>DEPRECIATION<br>IN EVERYDAY LIFE</h1>
+  <h2>ASSET VALUE CHALLENGE</h2>
+  <div class="mascot-wrap" aria-label="Pixel calculator character">
+   <svg class="mascot" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+    <rect x="37" y="5" width="86" height="12" fill="#26345f"/><rect x="25" y="17" width="110" height="12" fill="#26345f"/>
+    <rect x="17" y="29" width="126" height="88" fill="#26345f"/><rect x="25" y="37" width="110" height="72" fill="#bfe8ff"/>
+    <rect x="36" y="47" width="88" height="24" fill="#fff0ae"/><rect x="43" y="54" width="8" height="8" fill="#26345f"/><rect x="59" y="54" width="8" height="8" fill="#26345f"/><rect x="75" y="54" width="8" height="8" fill="#26345f"/>
+    <rect x="36" y="78" width="16" height="13" fill="#ffd3e3"/><rect x="58" y="78" width="16" height="13" fill="#fff0ae"/><rect x="80" y="78" width="16" height="13" fill="#ffd3e3"/><rect x="102" y="78" width="16" height="13" fill="#fff0ae"/>
+    <rect x="48" y="98" width="8" height="5" fill="#26345f"/><rect x="104" y="98" width="8" height="5" fill="#26345f"/>
+    <rect x="6" y="52" width="11" height="26" fill="#26345f"/><rect x="143" y="52" width="11" height="26" fill="#26345f"/>
+    <rect x="40" y="117" width="17" height="14" fill="#26345f"/><rect x="103" y="117" width="17" height="14" fill="#26345f"/>
+    <rect x="2" y="18" width="8" height="8" fill="#f4c84e"/><rect x="148" y="15" width="8" height="8" fill="#f4c84e"/>
+   </svg>
+  </div>
+  <p class="hero-copy">Apply straight-line depreciation to real-life situations, solve practical problems, and make a recommendation about replacing business equipment.</p>
+  <div class="note"><b>BEFORE YOU START</b><br>Read each question carefully. Show your complete solutions in your notebook. After submitting your answers, download your result. Upload the downloaded file to the Google Sites submission box provided by your teacher.</div>
+  <button class="btn blue pixel" onclick="showScreen('nameScreen')">START ASSESSMENT</button>
+ </div>
+</section>
+
+<section id="nameScreen" class="screen">
+ <div class="panel">
+  <div class="eyebrow">STEP 1 · STUDENT IDENTIFICATION</div><h2>SELECT YOUR NAME</h2>
+  <p>Click your name below. Only one name may be selected.</p>
+  <div id="nameGrid" class="name-grid"></div>
+  <div id="selectedNameLine" class="selected-line">No name selected.</div>
+  <div class="actions"><button class="btn" onclick="showScreen('titleScreen')">BACK</button><button class="btn blue" onclick="beginAssessment()">CONTINUE</button></div>
+  <div id="nameError" class="error"></div>
+ </div>
+</section>
+
+<section id="partOneScreen" class="screen">
+ <div class="panel">
+  <div class="eyebrow">PART I · 10 ITEMS</div><h2>REAL-LIFE DEPRECIATION PROBLEMS</h2>
+  <div class="student-pill" id="studentPill1"></div>
+  <p class="section-intro">Read each question carefully. Choose the letter of the correct answer. Show your complete solutions in your notebook.</p>
+  <div class="progress-text" id="p1ProgressText">0 of 10 answered</div><div class="progress-wrap"><div class="progress" id="p1Progress"></div></div>
+  <div id="mcqContainer"></div>
+  <div id="p1Error" class="error"></div>
+  <div class="actions"><button class="btn" onclick="showScreen('nameScreen')">BACK</button><button class="btn blue" onclick="goPartTwo()">CONTINUE TO PART II</button></div>
+ </div>
+</section>
+
+<section id="partTwoScreen" class="screen">
+ <div class="panel">
+  <div class="eyebrow">PART II · APPLY & ANALYZE</div><h2>SHOULD THE BUSINESS REPLACE ITS EQUIPMENT?</h2>
+  <div class="student-pill" id="studentPill2"></div>
+  <div class="scenario">A bakery purchased a commercial oven for ₱192,000. Its estimated useful life is 8 years, and its salvage value is ₱32,000. After 5 years of use, the owner is considering replacing it.</div>
+  <div class="part-heading">PART A – CALCULATE</div>
+  <p class="hint">Enter numerical answers. You may enter numbers with or without the peso sign or commas.</p>
+  <div id="numericContainer"></div>
+  <div class="part-heading">PART B – ANALYZE</div>
+  <div class="numeric-item">8. Why should the owner consider the oven's actual condition before deciding to replace it?<textarea id="written8" class="answer-field" placeholder="Write your explanation here..."></textarea><div class="hint">FOR TEACHER REVIEW</div></div>
+  <div class="part-heading">PART C – RECOMMEND</div>
+  <div class="numeric-item">9. Should the owner automatically replace the oven after 8 years? Explain your recommendation.<textarea id="written9" class="answer-field" placeholder="Write your recommendation here..."></textarea><div class="hint">FOR TEACHER REVIEW</div></div>
+  <div class="numeric-item">10. What other financial factors should the owner consider before buying a new oven?<textarea id="written10" class="answer-field" placeholder="Write your answer here..."></textarea><div class="hint">FOR TEACHER REVIEW</div></div>
+  <div id="p2Error" class="error"></div>
+  <div class="actions"><button class="btn" onclick="showScreen('partOneScreen')">BACK TO PART I</button><button class="btn pink" onclick="submitAssessment()">SUBMIT MY ANSWERS</button></div>
+ </div>
+</section>
+
+<section id="resultScreen" class="screen">
+ <div class="panel">
+  <div class="result-head">
+   <div class="eyebrow">MATH10NIK · SUBMISSION RECEIPT</div><h2>ASSESSMENT RESULT</h2>
+   <div class="score" id="scoreDisplay">0 / 17</div><div class="pixel-label">OBJECTIVE SCORE</div>
+  </div>
+  <div class="result-meta">
+   <div class="meta"><b>STUDENT NAME</b><strong id="resultName"></strong></div>
+   <div class="meta"><b>SECTION</b><strong>MathEd202</strong></div>
+   <div class="meta"><b>ATTEMPT</b><strong id="resultAttempt"></strong></div>
+   <div class="meta"><b>DATE AND TIME SUBMITTED</b><strong id="resultDate"></strong></div>
+  </div>
+  <h3>SCORE BREAKDOWN</h3>
+  <table><tbody>
+   <tr><th>Part I – Multiple Choice</th><td id="mcqScore"></td></tr>
+   <tr><th>Part II – Numerical Questions</th><td id="numScore"></td></tr>
+   <tr><th>Written Responses</th><td>3 items pending teacher review</td></tr>
+  </tbody></table>
+  <h3>PART I · ANSWER SUMMARY</h3><div id="mcqSummary"></div>
+  <h3>PART II · NUMERICAL ANSWERS</h3><div id="numSummary"></div>
+  <div class="review-box"><b class="review">FOR TEACHER REVIEW · ITEMS 8–10</b><p>Written responses are not included in the automatic objective score. Your teacher will evaluate these answers.</p><div id="writtenSummary" class="response-record"></div></div>
+  <div class="note"><b class="pixel-label">DOWNLOAD YOUR RESULT!</b><br>Click the button below to download your result file. Then upload the downloaded file to the submission box provided in Google Sites.</div>
+  <div class="actions no-print"><button class="btn blue" onclick="downloadResult()">DOWNLOAD RESULT</button></div>
+ </div>
+</section>
+</main>
+<footer>Math10Nik · Mathematics Learning Space</footer>
+<script>
+const students=["ALDAYA","ALFEREZ","ALINGASA","ANDONGA","ARIENZA","AVILA","BALBALOSA","BURDAY","CADAVOS","CAGAANAN","CAINA","CANETE","CARINOSA","CAYANONG","CLAROS","COCO","CONDE","DEGOMBES","ELEGARLE","EVANGELISTA","GAMALE","GUPIT","JAMERO","A JAMOLIN","D JAMOLIN","LEMOSNERO","LOMUNTAD","LUBERIO","MALABON","MANANITA","OBEJAS","OMBRETE","PABLO","PACATANG","PATANA","PETALLO","SEROHIJOS","TALLEDO","TAMPOS","VELUZ","YAMBA","ANORA","FRANK"];
+const mcqs=[
+["Which formula is used to find the book value of an asset after a given number of years?",["BV = C + AD","BV = S − AD","BV = C − AD","BV = C × AD"],2],
+["A packaging machine costs ₱117,000, has a salvage value of ₱9,000, and a useful life of 6 years. What is its annual depreciation?",["₱15,000","₱18,000","₱20,000","₱24,000"],1],
+["A passenger boat costs ₱154,000, has a salvage value of ₱14,000, and a useful life of 7 years. What is its annual depreciation?",["₱14,000","₱18,000","₱19,000","₱20,000"],3],
+["A machine costs ₱240,000, has a salvage value of ₱40,000, and a useful life of 8 years. What is its book value after 5 years?",["₱115,000","₱125,000","₱140,000","₱160,000"],0],
+["Testing equipment costs ₱126,000, has a salvage value of ₱6,000, and a useful life of 6 years. What is its book value after 4 years?",["₱36,000","₱40,000","₱46,000","₱66,000"],2],
+["A machine costs ₱200,000, has annual depreciation of ₱18,000, and a useful life of 10 years. What is its salvage value?",["₱10,000","₱20,000","₱30,000","₱40,000"],1],
+["If annual depreciation is ₱13,500, what is accumulated depreciation after 4 years?",["₱40,500","₱45,000","₱50,000","₱54,000"],3],
+["Equipment costs ₱360,000, has a salvage value of ₱60,000, and a useful life of 10 years. What is accumulated depreciation after 3 years?",["₱90,000","₱100,000","₱120,000","₱150,000"],0],
+["A printing machine costs ₱144,000, has a salvage value of ₱24,000, and annual depreciation of ₱15,000. What is its useful life?",["6 years","7 years","8 years","9 years"],2],
+["A vehicle has a book value of ₱180,000. Which statement is most accurate?",["It will definitely sell for ₱180,000.","Its recorded value after depreciation is ₱180,000, but its actual selling price may differ.","It has not been depreciated.","Its original cost must be ₱180,000."],1]
+];
+const nums=[
+["What is the depreciable amount?",160000,"₱160,000"],
+["What is the annual depreciation?",20000,"₱20,000"],
+["What is the accumulated depreciation after 5 years?",100000,"₱100,000"],
+["What is the book value after 5 years?",92000,"₱92,000"],
+["What is the book value at the end of its useful life?",32000,"₱32,000"],
+["How much value has the oven lost after 5 years?",100000,"₱100,000"],
+["How many years of useful life remain?",3,"3 years"]
+];
+let selectedName="",submitted=false;
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function buildNames(){const g=document.getElementById("nameGrid");g.innerHTML="";students.forEach(n=>{const b=document.createElement("button");b.className="name-btn";b.textContent=n;b.onclick=()=>{selectedName=n;document.querySelectorAll(".name-btn").forEach(x=>x.classList.toggle("selected",x.textContent===n));document.getElementById("selectedNameLine").textContent="Selected: "+n;document.getElementById("nameError").textContent=""};g.appendChild(b)})}
+function beginAssessment(){if(!selectedName){document.getElementById("nameError").textContent="Please select your name before continuing.";return}
+document.getElementById("studentPill1").textContent="STUDENT: "+selectedName;document.getElementById("studentPill2").textContent="STUDENT: "+selectedName;showScreen("partOneScreen")}
+function buildMCQs(){const c=document.getElementById("mcqContainer");c.innerHTML="";mcqs.forEach((q,i)=>{let opts=q[1].map((o,j)=>`<label class="option"><input type="radio" name="mcq${i}" value="${j}" onchange="updateP1Progress()"> <span><b>${"ABCD"[j]}.</b> ${escapeHTML(o)}</span></label>`).join("");c.insertAdjacentHTML("beforeend",`<div class="question-card"><div class="qnum">QUESTION ${i+1}</div><div class="qtext">${escapeHTML(q[0])}</div><div class="options">${opts}</div></div>`)})}
+function updateP1Progress(){const n=mcqs.filter((_,i)=>document.querySelector(`input[name="mcq${i}"]:checked`)).length;document.getElementById("p1ProgressText").textContent=`${n} of 10 answered`;document.getElementById("p1Progress").style.width=(n*10)+"%"}
+function goPartTwo(){const n=mcqs.filter((_,i)=>document.querySelector(`input[name="mcq${i}"]:checked`)).length;if(n!==10){document.getElementById("p1Error").textContent=`Please answer all 10 questions. You have answered ${n} of 10.`;return}document.getElementById("p1Error").textContent="";showScreen("partTwoScreen")}
+function buildNumerics(){const c=document.getElementById("numericContainer");c.innerHTML="";nums.forEach((q,i)=>c.insertAdjacentHTML("beforeend",`<div class="numeric-item">${i+1}. ${escapeHTML(q[0])}<input class="answer-field" id="num${i}" type="text" inputmode="decimal" placeholder="Enter your answer"><div class="hint">Numerical answer</div></div>`))}
+function normalizeNumber(v){return Number(String(v).replace(/[₱,\s]/g,""))}
+function submitAssessment(){if(submitted)return;let missing=[];nums.forEach((q,i)=>{if(!document.getElementById("num"+i).value.trim())missing.push("Part II Item "+(i+1))});[8,9,10].forEach(i=>{if(!document.getElementById("written"+i).value.trim())missing.push("Written Item "+i)});if(missing.length){document.getElementById("p2Error").textContent="Please complete all fields before submitting. Missing: "+missing.join(", ");return}
+if(!confirm("Are you sure you want to submit? You will not be able to change your answers after submission."))return;
+submitted=true;const mcqAnswers=mcqs.map((q,i)=>Number(document.querySelector(`input[name="mcq${i}"]:checked`).value));const mcqCorrect=mcqAnswers.filter((a,i)=>a===mcqs[i][2]).length;
+const numAnswers=nums.map((q,i)=>document.getElementById("num"+i).value.trim());const numCorrect=numAnswers.filter((a,i)=>normalizeNumber(a)===nums[i][1]).length;const total=mcqCorrect+numCorrect;
+let attempt=1;const key="math10nik_dep_attempts_"+selectedName;try{attempt=(Number(localStorage.getItem(key))||0)+1;localStorage.setItem(key,String(attempt))}catch(e){attempt=1}
+const now=new Date();document.getElementById("scoreDisplay").textContent=total+" / 17";document.getElementById("resultName").textContent=selectedName;document.getElementById("resultAttempt").textContent=ordinal(attempt)+" ATTEMPT";document.getElementById("resultDate").textContent=now.toLocaleString();
+document.getElementById("mcqScore").textContent=mcqCorrect+" / 10";document.getElementById("numScore").textContent=numCorrect+" / 7";
+document.getElementById("mcqSummary").innerHTML="<table><thead><tr><th>Item</th><th>Student answer</th><th>Correct answer</th><th>Status</th></tr></thead><tbody>"+mcqAnswers.map((a,i)=>`<tr><td>${i+1}</td><td>${"ABCD"[a]}. ${escapeHTML(mcqs[i][1][a])}</td><td>${"ABCD"[mcqs[i][2]]}. ${escapeHTML(mcqs[i][1][mcqs[i][2]])}</td><td class="${a===mcqs[i][2]?"good":"bad"}">${a===mcqs[i][2]?"CORRECT":"INCORRECT"}</td></tr>`).join("")+"</tbody></table>";
+document.getElementById("numSummary").innerHTML="<table><thead><tr><th>Item</th><th>Student answer</th><th>Expected answer</th><th>Status</th></tr></thead><tbody>"+numAnswers.map((a,i)=>{let ok=normalizeNumber(a)===nums[i][1];return `<tr><td>${i+1}</td><td>${escapeHTML(a)}</td><td>${nums[i][2]}</td><td class="${ok?"good":"bad"}">${ok?"CORRECT":"INCORRECT"}</td></tr>`}).join("")+"</tbody></table>";
+document.getElementById("writtenSummary").innerHTML=[8,9,10].map(i=>`<p><b>Item ${i}:</b><br>${escapeHTML(document.getElementById("written"+i).value)}</p>`).join("");
+showScreen("resultScreen")}
+
+function downloadResult(){
+ const result=document.getElementById("resultScreen").querySelector(".panel").cloneNode(true);
+ const actions=result.querySelector(".actions"); if(actions) actions.remove();
+ const styles=Array.from(document.querySelectorAll("style")).map(s=>s.innerHTML).join("\n");
+ const htmlDoc=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math10Nik Assessment Result</title><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet"><style>${styles}body{padding:24px;background:#eaf7ff}.panel{max-width:900px;margin:0 auto}.no-print{display:none!important}</style></head><body><main><section id="resultScreen" class="screen active">${result.outerHTML}</section></main></body></html>`;
+ const blob=new Blob([htmlDoc],{type:"text/html;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ const safeName=(document.getElementById("resultName").textContent||"Student").replace(/[^a-z0-9_-]/gi,"_");
+ const attempt=(document.getElementById("resultAttempt").textContent||"Attempt").replace(/\s+/g,"_");
+ a.href=url;a.download=`Math10Nik_${safeName}_${attempt}_Result.html`;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function ordinal(n){const s=["TH","ST","ND","RD"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+buildNames();buildMCQs();buildNumerics();
+</script>
+</body>
+</html>
