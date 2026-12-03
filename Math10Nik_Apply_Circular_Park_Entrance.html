@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math10Nik | Apply – Circular Park Entrance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f7c9d9;--blue:#b9e3f5;--yellow:#ffe69a;--green:#caebd2;--ink:#263445;--muted:#617184;--paper:#fffdf8}
+*{box-sizing:border-box}body{margin:0;padding:22px;background:#eaf5fb;color:var(--ink);font-family:Nunito,Arial,sans-serif}
+.page{max-width:1080px;margin:auto;background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.stripe{height:13px;background:linear-gradient(90deg,var(--pink) 0 25%,var(--yellow) 25% 50%,var(--blue) 50% 75%,var(--green) 75%)}
+header,footer{padding:15px 27px;display:flex;justify-content:space-between;align-items:center;gap:12px}header{border-bottom:2px dashed #dce5ec}.brand{font:10px/1.8 'Press Start 2P',monospace}.tag{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+main{padding:30px 38px}.kicker{display:inline-block;background:var(--yellow);border:2px solid var(--ink);padding:7px 11px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+h1{font:clamp(20px,3vw,31px)/1.55 'Press Start 2P',monospace;margin:0 0 12px}h2{font:16px/1.6 'Press Start 2P',monospace;margin:0 0 13px}h3{font-size:19px;margin:0 0 8px}p,li{font-size:17px;line-height:1.55}.lead{font-size:19px;font-weight:900;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1.05fr;gap:23px;align-items:start}.card{border:2px solid var(--ink);padding:18px;background:white;box-shadow:0 7px 0 rgba(38,52,69,.09)}.scenario{background:#fff0f5}.visual{background:#eff9ff}.tasks{padding-left:23px;margin:8px 0 0}.tasks li{margin:8px 0}
+svg{display:block;width:100%;height:auto}.caption{text-align:center;font-size:13px;font-weight:800;color:var(--muted);margin:5px 0 0}
+.solution{margin-top:24px;background:#fff9e5;border:2px solid var(--ink);padding:20px}.math{font-size:clamp(20px,2.5vw,27px);font-weight:900;line-height:1.8;text-align:center;margin:8px 0}.answer{display:table;margin:10px auto 0;padding:8px 20px;background:var(--green);border:2px solid var(--ink);font-size:25px;font-weight:900}.reason{margin-top:14px;padding:12px 15px;background:#fff;border-left:6px solid var(--blue);font-size:16px;font-weight:800}
+.application{margin-top:22px;background:#f0fbf2;border:2px solid var(--ink);padding:18px}.application p{margin-bottom:0}footer{border-top:2px dashed #dce5ec}.footnote{font-size:12px;font-weight:800;color:var(--muted)}.pixel{width:52px;height:52px;image-rendering:pixelated}
+@media(max-width:760px){body{padding:0}.page{border:0;box-shadow:none}.grid{grid-template-columns:1fr}main{padding:22px 17px}header,footer{padding:13px 17px}p,li{font-size:15px}}
+@media print{body{padding:0;background:white}.page{border:0;box-shadow:none}.card,.solution,.application{break-inside:avoid}}
+</style></head>
+<body><div class="page"><div class="stripe"></div>
+<header><div class="brand">Math10Nik</div><div class="tag">Grade 10 Mathematics · Apply</div></header>
+<main>
+<div class="kicker">Apply · Real-life situation</div>
+<h1>Angles in Real-Life Situations</h1>
+<p class="lead">Situation: Circular Park Entrance</p>
+<div class="grid">
+<section class="card scenario">
+<h3>A Circular Park Entrance</h3>
+<p>A circular park has two straight pathways that meet outside the circular boundary. The pathways intersect the circle at four points, creating two secants.</p>
+<p>The larger intercepted arc measures <b>208°</b>, while the smaller intercepted arc measures <b>84°</b>.</p>
+<h3>Your Tasks</h3>
+<ol class="tasks">
+<li>Identify the type of lines forming the angle.</li>
+<li>Determine the formula to use.</li>
+<li>Calculate the angle formed by the pathways.</li>
+<li>Explain why you used subtraction rather than addition.</li>
+</ol>
+</section>
+<section class="card visual">
+<h3>Visual: Two Secants Meet Outside the Park</h3>
+<svg viewBox="0 0 520 390" role="img" aria-label="Circular park with two secant pathways meeting at external point P, larger intercepted arc 208 degrees and smaller arc 84 degrees">
+<circle cx="218" cy="190" r="132" fill="#dff3e4" stroke="#263445" stroke-width="4"/>
+<circle cx="218" cy="190" r="119" fill="none" stroke="#9bc9a7" stroke-width="2" stroke-dasharray="5 7"/>
+<text x="218" y="187" text-anchor="middle" font-size="18" font-weight="900" fill="#3f7751">CIRCULAR</text><text x="218" y="211" text-anchor="middle" font-size="18" font-weight="900" fill="#3f7751">PARK</text>
+<path d="M132 90 A132 132 0 1 1 132 290" fill="none" stroke="#e58eae" stroke-width="11" stroke-linecap="round"/>
+<path d="M132 90 A132 132 0 0 0 132 290" fill="none" stroke="#6eb7dc" stroke-width="11" stroke-linecap="round"/>
+<!-- Two secants: each crosses the circle at two points and meets at P outside -->
+<line x1="475" y1="190" x2="82" y2="105" stroke="#263445" stroke-width="4"/>
+<line x1="475" y1="190" x2="82" y2="275" stroke="#263445" stroke-width="4"/>
+<line x1="448" y1="184" x2="410" y2="176" stroke="white" stroke-width="3" stroke-dasharray="8 8"/>
+<line x1="448" y1="196" x2="410" y2="204" stroke="white" stroke-width="3" stroke-dasharray="8 8"/>
+<g fill="white" stroke="#263445" stroke-width="2"><circle cx="348" cy="163" r="6"/><circle cx="92" cy="105" r="6"/><circle cx="348" cy="217" r="6"/><circle cx="92" cy="275" r="6"/></g>
+<circle cx="475" cy="190" r="7" fill="#f7c9d9" stroke="#263445" stroke-width="3"/><text x="488" y="180" font-size="22" font-weight="900" fill="#263445">P</text>
+<path d="M443 183 Q431 190 443 197" fill="none" stroke="#d58aa6" stroke-width="4"/>
+<rect x="35" y="34" width="112" height="35" rx="5" fill="white" stroke="#263445" stroke-width="2"/><text x="91" y="57" text-anchor="middle" font-size="17" font-weight="900" fill="#263445">208° arc</text>
+<rect x="35" y="318" width="102" height="35" rx="5" fill="white" stroke="#263445" stroke-width="2"/><text x="86" y="341" text-anchor="middle" font-size="17" font-weight="900" fill="#263445">84° arc</text>
+<path d="M147 66 L158 82 M139 318 L151 300" stroke="#263445" stroke-width="1.5" fill="none"/>
+<text x="390" y="244" font-size="14" font-weight="800" fill="#263445">Pathway</text><text x="390" y="261" font-size="14" font-weight="800" fill="#263445">secants</text>
+<text x="260" y="376" text-anchor="middle" font-size="13" font-weight="800" fill="#617184">Illustrative diagram · not drawn to scale</text>
+</svg>
+<p class="caption">Each pathway is a secant because it intersects the circular boundary at two points.</p>
+</section></div>
+<section class="solution"><h2>Expected Solution</h2>
+<p>Since the two secants intersect <b>outside</b> the circle, use one-half the positive difference of the intercepted arcs.</p>
+<div class="math">m∠P = ½(208° − 84°)</div><div class="math">= ½(124°)</div><div class="answer">m∠P = 62°</div>
+<div class="reason">We subtract because the vertex of the angle is outside the circle. For two secants intersecting outside a circle, the angle measure is half the difference of the larger and smaller intercepted arcs.</div>
+</section>
+<section class="application"><h2>Application Question</h2>
+<p>How might understanding circle theorems help architects, engineers, or designers when working with circular structures and intersecting pathways?</p></section>
+</main>
+<footer><div class="footnote">Math10Nik · Learn mathematics through real-life situations</div>
+<svg class="pixel" viewBox="0 0 16 16" aria-label="Pastel pixel character">
+<rect x="5" y="1" width="6" height="1" fill="#263445"/><rect x="4" y="2" width="8" height="1" fill="#263445"/><rect x="3" y="3" width="10" height="5" fill="#f7c9d9" stroke="#263445" stroke-width=".35"/><rect x="5" y="4" width="1" height="1" fill="#263445"/><rect x="10" y="4" width="1" height="1" fill="#263445"/><rect x="7" y="6" width="2" height="1" fill="#263445"/><rect x="4" y="8" width="8" height="4" fill="#b9e3f5" stroke="#263445" stroke-width=".35"/><rect x="2" y="9" width="2" height="2" fill="#ffe69a" stroke="#263445" stroke-width=".3"/><rect x="12" y="9" width="2" height="2" fill="#ffe69a" stroke="#263445" stroke-width=".3"/><rect x="5" y="12" width="2" height="3" fill="#263445"/><rect x="9" y="12" width="2" height="3" fill="#263445"/>
+</svg></footer></div></body></html>
