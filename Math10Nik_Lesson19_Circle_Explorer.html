@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math10Nik Lesson 19 – Circle Explorer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Press+Start+2P&display=swap');
+:root{--pink:#F7C9D9;--blue:#B9E3F5;--yellow:#FFE69A;--green:#CAEBD2;--ink:#30283D;--purple:#79658F;--paper:#fffdfb;--muted:#706879;--line:#e9dfea}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff9fc,#f1faff);color:var(--ink);font-family:Nunito,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{border:2px solid var(--ink);border-radius:12px;padding:11px 15px;background:var(--yellow);color:var(--ink);font-weight:900;box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:.12s}button:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}button:active{transform:translate(3px,3px);box-shadow:none}button.secondary{background:var(--blue)}button.pink{background:var(--pink)}button.green{background:var(--green)}button:disabled{opacity:.55;cursor:not-allowed}
+h1,h2,.pixel{font-family:'Press Start 2P',monospace}h1{font-size:clamp(18px,3.6vw,31px);line-height:1.7;margin:10px 0}h2{font-size:13px;line-height:1.8;margin:0 0 14px}h3{margin:0 0 8px}p{line-height:1.55}.tiny{font:9px 'Press Start 2P',monospace;line-height:1.8}.muted{color:var(--muted)}.wrap{max-width:1160px;margin:auto;padding:18px}.card{background:white;border:2px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 rgba(48,40,61,.10);margin-bottom:17px}
+label{display:block;font-weight:900;margin:8px 0 5px}input,select,textarea{width:100%;padding:10px 12px;border:2px solid #d5c9d9;border-radius:10px;color:var(--ink);background:#fff}textarea{min-height:74px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:5px 10px;font-size:.8rem;font-weight:900;background:var(--blue)}
+.hidden{display:none!important}.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.nav button{font-size:.82rem;padding:9px 12px}.nav button.active{background:var(--pink)}
+.stat{background:#faf7fc;border:1.5px solid var(--line);border-radius:12px;padding:11px}.stat strong{display:block;font-size:1.3rem}.feedback{padding:11px;border:2px solid var(--ink);border-radius:12px;margin-top:10px;font-weight:800}.good{background:var(--green)}.bad{background:#fff0ef}
+.progress{height:13px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}.progress div{height:100%;background:var(--green);width:0%;transition:width .2s}
+#sim{width:100%;height:auto;background:#fbfdff;border:2px dashed #d8c8dd;border-radius:14px;touch-action:none}.drag{cursor:grab;stroke:var(--ink);stroke-width:2.5}.drag:active{cursor:grabbing}
+.control{margin:12px 0}.control input{padding:0;accent-color:#9b78ad}
+.mission{padding:14px;border:2px solid var(--line);border-radius:14px;margin:12px 0}.mission.complete{border-color:#7bb18b;background:#f7fff8}.mission .q{font-weight:900;font-size:1.05rem;line-height:1.5}
+.slide-shell{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:stretch;margin-top:16px}.diagram-panel{background:#f8fcff;border:2px dashed #c9dce8;border-radius:16px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:290px}.diagram-panel svg{width:100%;max-width:440px;height:auto}.diagram-hint{font-size:.82rem;font-weight:900;color:#79658F;text-align:center;margin:0 0 8px}.question-panel{background:#fffafd;border:2px solid #eadde9;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center}.question-panel .q{font-size:1.12rem;font-weight:900;line-height:1.6}.slide-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.slide-count{font-weight:900}.locked-note{font-size:.88rem;color:var(--muted);margin-top:8px}@media(max-width:760px){.slide-shell{grid-template-columns:1fr}.diagram-panel{min-height:220px}.question-panel{padding:14px}}
+.character{width:124px;height:124px;image-rendering:pixelated;flex:none}.hero{background:var(--pink);border:3px solid var(--ink);border-radius:24px;padding:22px;box-shadow:7px 7px 0 var(--ink);text-align:center}.hero-inner{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}.hero-copy{max-width:620px}.hero .subtitle{font-size:1.1rem;font-weight:900}.hero p{max-width:650px;margin:8px auto}
+footer{text-align:center;padding:18px;color:var(--muted);font-size:.85rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:11px}.card{padding:14px}h2{font-size:11px}.tiny{font-size:8px}.character{width:100px;height:100px}}
+@media print{header,.nav,button,.no-print,#startPage{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="startPage">
+ <div class="hero">
+  <div class="tiny">MATH10NIK • UNIT 3 • LESSON 19</div>
+  <div class="hero-inner">
+   <svg class="character" viewBox="0 0 16 16" role="img" aria-label="Pixel circle explorer character">
+    <rect x="4" y="1" width="8" height="1" fill="#30283D"/><rect x="2" y="2" width="12" height="1" fill="#30283D"/><rect x="1" y="4" width="14" height="8" fill="#30283D"/><rect x="2" y="3" width="12" height="10" fill="#B9E3F5"/><rect x="3" y="2" width="10" height="1" fill="#B9E3F5"/><rect x="2" y="4" width="12" height="8" fill="#B9E3F5"/><rect x="4" y="6" width="2" height="2" fill="#30283D"/><rect x="10" y="6" width="2" height="2" fill="#30283D"/><rect x="6" y="9" width="4" height="1" fill="#30283D"/><rect x="5" y="10" width="6" height="1" fill="#30283D"/><rect x="6" y="11" width="4" height="1" fill="#30283D"/><rect x="1" y="13" width="14" height="1" fill="#30283D"/><rect x="3" y="14" width="3" height="1" fill="#30283D"/><rect x="10" y="14" width="3" height="1" fill="#30283D"/><rect x="7" y="3" width="2" height="2" fill="#FFE69A"/>
+   </svg>
+   <div class="hero-copy">
+    <h1>CIRCLE EXPLORER</h1>
+    <div class="subtitle">Move, Touch, and Discover!</div>
+    <p><b>Exploring Tangents and Secants of a Circle</b></p>
+    <p>Welcome, Circle Explorers! Investigate how lines interact with circles. Move points, rotate lines, discover geometric relationships, and complete missions to master tangents and secants.</p>
+   </div>
+  </div>
+  <p class="tiny">YOUR VIRTUAL GEOMETRY LABORATORY</p>
+ </div>
+ <div class="card" style="margin-top:22px">
+  <h2>Before You Explore</h2>
+  <div class="grid">
+   <div><label for="group">Select your group</label><select id="group"><option value="">Choose a group</option><option>Group 1</option><option>Group 2</option><option>Group 3</option><option>Group 4</option><option>Group 5</option><option>Group 6</option><option>Group 7</option><option>Group 8</option><option>Group 9</option><option>Group 10</option></select></div>
+   <div><label for="members">Group members' names</label><textarea id="members" placeholder="Enter names separated by commas"></textarea></div>
+  </div>
+  <div class="row" style="margin-top:14px"><div class="stat"><b>Explore</b><div class="muted">Move the line and points.</div></div><div class="stat"><b>Investigate</b><div class="muted">Observe the geometry.</div></div><div class="stat"><b>Complete</b><div class="muted">Answer ten missions.</div></div></div>
+  <p><button id="startBtn">Start Exploring →</button></p>
+ </div>
+</section>
+
+<div id="app" class="hidden">
+ <div class="nav no-print">
+  <button class="active" data-tab="laboratory">Circle Laboratory</button><button data-tab="missions">10 Missions</button><button data-tab="reflection">Reflection</button><button data-tab="results">Group Results</button>
+ </div>
+ <section id="laboratory" class="tab card">
+  <h2>Interactive Circle Laboratory</h2>
+  <p>Move the line, change its angle and distance from the center, and observe whether it misses, touches, or crosses the circle. You can also drag point T around the circle to investigate the tangent-radius relationship.</p>
+  <div class="grid">
+   <div>
+    <svg id="sim" viewBox="0 0 600 470" aria-label="Interactive circle, line, radius, tangent and secant">
+     <circle id="mainCircle" cx="280" cy="225" r="125" fill="#f9fcff" stroke="#30283D" stroke-width="3"/>
+     <line id="movableLine" x1="20" y1="0" x2="540" y2="0" stroke="#79658F" stroke-width="4"/>
+     <circle id="hit1" r="6" fill="#F7C9D9" stroke="#30283D" stroke-width="2"/>
+     <circle id="hit2" r="6" fill="#F7C9D9" stroke="#30283D" stroke-width="2"/>
+     <line id="radiusLine" stroke="#e3a83c" stroke-width="4"/>
+     <line id="tangentLine" stroke="#d77da5" stroke-width="3" stroke-dasharray="7 5"/>
+     <path id="rightMark" fill="none" stroke="#30283D" stroke-width="2.5"/>
+     <circle id="centerDot" cx="280" cy="225" r="4" fill="#30283D"/><text x="290" y="218" font-size="17" font-weight="900">O</text>
+     <circle id="Tpoint" class="drag" r="9" fill="#FFE69A"/><text id="Tlabel" font-size="17" font-weight="900">T</text>
+     <circle id="Ppoint" class="drag" r="9" fill="#CAEBD2"/><text id="Plabel" font-size="17" font-weight="900">P</text>
+     <text x="300" y="445" text-anchor="middle" font-size="13" fill="#706879">Drag T around the circle • P marks the external point</text>
+    </svg>
+    <div class="control"><label for="radius">Circle radius: <span id="radiusText">125</span></label><input id="radius" type="range" min="75" max="155" value="125"></div>
+    <div class="control"><label for="offset">Line distance from center: <span id="offsetText">125</span></label><input id="offset" type="range" min="0" max="190" value="125"></div>
+    <div class="control"><label for="rotation">Line rotation: <span id="rotationText">0°</span></label><input id="rotation" type="range" min="-90" max="90" value="0"></div>
+   </div>
+   <div>
+    <div class="stat"><span class="muted">Line classification</span><strong id="classification">TANGENT</strong><span id="intersectionCount" class="muted">1 point of intersection</span></div>
+    <div class="grid" style="margin-top:10px">
+     <div class="stat"><span class="muted">Radius–tangent angle</span><strong id="rightAngle">90°</strong></div>
+     <div class="stat"><span class="muted">Number of intersections</span><strong id="count">1</strong></div>
+    </div>
+    <div class="feedback good" style="margin-top:12px"><b>Tangent Property</b><br>A tangent to a circle is perpendicular to the radius drawn to the point of tangency.</div>
+    <div class="stat" style="margin-top:12px"><b>What to observe</b><p id="observation" class="muted">The line touches the circle at exactly one point.</p></div>
+    <div class="stat" style="margin-top:12px"><b>Two Tangents from an External Point</b><p>For an external point P, the two tangent segments PA and PB have equal lengths.</p><div class="row"><span>PA = <b id="pa">—</b></span><span>PB = <b id="pb">—</b></span></div><p class="muted">Move P horizontally using this control.</p><input id="external" type="range" min="150" max="245" value="195"></div>
+    <p><button class="secondary" id="resetSim">Reset Laboratory</button></p>
+   </div>
+  </div>
+ </section>
+
+ <section id="missions" class="tab card hidden">
+  <h2>Ten Circle Missions</h2>
+  <p>Work through one slide at a time as a group. Each slide has its own diagram and question. You have <b>one attempt only</b> for each question. After submitting, your answer is locked and the explanation appears.</p>
+  <div class="row"><div class="stat"><span class="muted">Questions attempted</span><strong id="missionProgress">0 / 10</strong><div class="progress"><div id="progressFill"></div></div></div><div class="stat"><span class="muted">Group score</span><strong id="score">0 / 10</strong></div></div>
+  <div id="missionList"></div>
+ </section>
+
+ <section id="reflection" class="tab card hidden">
+  <h2>Reflection and Discovery</h2>
+  <p>Discuss these prompts with your group and record your answers.</p>
+  <label for="r1">1. A tangent touches a circle at __________.</label><input id="r1" placeholder="Your group's response">
+  <label for="r2">2. A secant intersects a circle at __________.</label><input id="r2" placeholder="Your group's response">
+  <label for="r3">3. The radius drawn to the point of tangency is __________ to the tangent.</label><input id="r3" placeholder="Your group's response">
+  <p><button class="green" id="saveReflection">Save Reflection</button></p><div id="reflectionSaved" class="feedback good hidden">Your group's reflection has been saved on this page.</div>
+ </section>
+
+ <section id="results" class="tab card hidden">
+  <h2>Circle Explorer Complete!</h2>
+  <div class="grid"><div class="stat"><span class="muted">Group</span><strong id="resGroup">—</strong></div><div class="stat"><span class="muted">Final score</span><strong id="resScore">0 / 10</strong></div></div>
+  <p><b>Members:</b> <span id="resMembers">—</span></p><p><b>Missions completed:</b> <span id="resCompleted">0 / 10</span></p><div class="progress"><div id="resProgress"></div></div>
+  <p id="encouragement" class="feedback good">Keep exploring and learning together!</p>
+  <p><button class="green" id="download">Download Result as PNG</button> <button class="secondary" onclick="window.print()">Print Result</button> <button class="pink" onclick="location.reload()">Restart Activity</button></p>
+  <p class="muted">This standalone activity keeps the group's work in this browser session. Download the result before closing the page. It does not automatically submit or store results in a teacher database.</p>
+ </section>
+</div>
+</div>
+<footer>Math10Nik • Grade 10 Mathematics • Circle Explorer</footer>
+<script>
+const $=id=>document.getElementById(id);
+let group='',members='',Tangle=-55,Px=475,answers={},done={},reflections={};
+const missions=[
+{title:'Mission 1 – Find the Tangent',instruction:'Move the line until it touches the circle at exactly one point. Then answer the question.',question:'What is the line called when it touches a circle at exactly one point?',type:'text',answer:'tangent',explain:'A tangent touches a circle at exactly one point.'},
+{title:'Mission 2 – Make a Secant',instruction:'Move the line so it passes through the circle at two points.',question:'How many points of intersection does a secant have with a circle?',type:'number',answer:2,explain:'A secant intersects a circle at exactly two points.'},
+{title:'Mission 3 – Count the Intersections',instruction:'Move the line farther away from the center until it no longer touches the circle.',question:'What happens when the distance from the center to the line is greater than the radius?',type:'text',answer:'no intersection',explain:'When d > r, the line lies outside the circle and has zero intersection points.'},
+{title:'Mission 4 – Follow the Radius',instruction:'Drag point T around the circumference. Observe segment OT.',question:'What is the name of the segment connecting center O to point T?',type:'text',answer:'radius ot',explain:'A segment from the center to a point on the circle is a radius. This segment is radius OT.'},
+{title:'Mission 5 – Discover the Right Angle',instruction:'Observe the tangent line and radius OT at T.',question:'What is the angle formed between the radius and the tangent at T? Enter the number only.',type:'number',answer:90,explain:'The radius drawn to the point of tangency is perpendicular to the tangent, forming a 90° angle.'},
+{title:'Mission 6 – Two Tangents',instruction:'Look at the two tangent segments drawn from the same external point.',question:'What relationship exists between PA and PB? Enter the equality using the segment names.',type:'text',answer:'pa=pb',explain:'Tangent segments drawn from the same external point are equal in length: PA = PB.'},
+{title:'Mission 7 – Compare Tangent Lengths',instruction:'Use the property of two tangent segments from the same external point.',question:'If PA = 8 cm, determine PB. Enter the number only.',type:'number',answer:8,explain:'Since PA = PB, PB = 8 cm.'},
+{title:'Mission 8 – Real-Life Connection',instruction:'Imagine a straight road that touches the edge of a circular garden at exactly one point.',question:'Which geometric relationship is represented?',type:'text',answer:'tangent',explain:'A line touching a circle at exactly one point represents a tangent.'},
+{title:'Mission 9 – Solve for the Unknown',instruction:'Two tangent segments are drawn from the same external point. PA = 3x + 2 and PB = 14.',question:'Find x. Enter the number only.',type:'number',answer:4,explain:'PA = PB, so 3x + 2 = 14. Subtract 2: 3x = 12. Divide by 3: x = 4.'},
+{title:'Mission 10 – Final Circle Challenge',instruction:'Recall the relationship between a tangent and the radius drawn to its point of tangency.',question:'The radius drawn to the point of tangency is __________ to the tangent.',type:'text',answer:'perpendicular',explain:'The radius and tangent are perpendicular at the point of tangency.'}
+];
+function tab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(name).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(name==='results')updateResults();}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$('startBtn').onclick=()=>{group=$('group').value;members=$('members').value.trim();if(!group){alert('Please select your group.');return;}if(!members){alert('Please enter your group members’ names.');return;}$('startPage').classList.add('hidden');$('app').classList.remove('hidden');currentMission=0;renderMissions();};
+let currentMission=0,attempted={};
+function diagramFor(i){
+ const tangentGroup=[5,6,8].includes(i),radiusGroup=[3,4,9].includes(i),lineGroup=[0,1,2,7].includes(i);
+ return `<div class="diagram-hint">↔ Drag the highlighted point or line to explore the diagram</div>
+ <svg id="slideDiagram" viewBox="0 0 420 290" role="img" aria-label="Movable circle geometry diagram for question ${i+1}" style="touch-action:none;max-width:100%;">
+ <circle cx="210" cy="145" r="88" fill="#fff" stroke="#30283D" stroke-width="4"/><circle cx="210" cy="145" r="4" fill="#30283D"/><text x="221" y="139" font-size="16" font-weight="900" fill="#30283D">O</text>
+ <g id="lineGroup" style="display:${lineGroup?'':'none'}"><line id="slideLine" x1="25" y1="57" x2="395" y2="57" stroke="#d77da5" stroke-width="5" stroke-linecap="round"/><circle id="lineGrab" cx="210" cy="57" r="11" fill="#FFE69A" stroke="#30283D" stroke-width="2"/><text id="lineLabel" x="224" y="48" font-size="15" font-weight="900" fill="#30283D">Drag line</text><circle id="intA" r="6" fill="#F7C9D9" stroke="#30283D" stroke-width="2"/><circle id="intB" r="6" fill="#F7C9D9" stroke="#30283D" stroke-width="2"/><text id="lineStatus" x="210" y="270" text-anchor="middle" font-size="14" font-weight="900" fill="#79658F">Move the line</text></g>
+ <g id="radiusGroup" style="display:${radiusGroup?'':'none'}"><line id="slideRadius" x1="210" y1="145" x2="272" y2="82" stroke="#e3a83c" stroke-width="5"/><line id="slideTangent" x1="185" y1="-5" x2="360" y2="170" stroke="#d77da5" stroke-width="4"/><path id="slideRight" fill="none" stroke="#30283D" stroke-width="2.5"/><circle id="slideT" cx="272" cy="82" r="9" fill="#FFE69A" stroke="#30283D" stroke-width="2.5" style="cursor:grab"/><text id="slideTLabel" x="284" y="78" font-size="16" font-weight="900" fill="#30283D">T</text><text x="210" y="270" text-anchor="middle" font-size="14" font-weight="900" fill="#79658F">Drag T around the circle</text></g>
+ <g id="tangentGroup" style="display:${tangentGroup?'':'none'}"><line id="segPA" x1="355" y1="145" x2="260" y2="65" stroke="#d77da5" stroke-width="4"/><line id="segPB" x1="355" y1="145" x2="260" y2="225" stroke="#d77da5" stroke-width="4"/><circle id="pointA" cx="260" cy="65" r="6" fill="#FFE69A" stroke="#30283D" stroke-width="2"/><circle id="pointB" cx="260" cy="225" r="6" fill="#FFE69A" stroke="#30283D" stroke-width="2"/><circle id="slideP" cx="355" cy="145" r="9" fill="#CAEBD2" stroke="#30283D" stroke-width="2.5" style="cursor:grab"/><text x="244" y="55" font-size="16" font-weight="900">A</text><text x="244" y="245" font-size="16" font-weight="900">B</text><text id="slidePLabel" x="367" y="140" font-size="16" font-weight="900">P</text><text id="tangentStatus" x="210" y="270" text-anchor="middle" font-size="14" font-weight="900" fill="#79658F">Drag P to change tangent lengths</text></g>
+ </svg>`;
+}
+function initSlideDiagram(i){
+ const svg=$('slideDiagram');if(!svg)return;
+ const lineGroup=[0,1,2,7].includes(i),radiusGroup=[3,4,9].includes(i),tangentGroup=[5,6,8].includes(i);
+ let lineY=i===0?57:i===1?145:i===2?25:57,angle=-55,pX=355,pY=145,dragMode=null;
+ const pt=(e)=>{const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)*420/r.width,y:(e.clientY-r.top)*290/r.height};};
+ function updateLine(){
+   const ang=(i===7?0:0)*Math.PI/180,dy=lineY-145;
+   let x1=25,y1=lineY,x2=395,y2=lineY;
+   if(i===7){x1=25;y1=lineY;x2=210;y2=lineY;}
+   $('slideLine').setAttribute('x1',x1);$('slideLine').setAttribute('y1',y1);$('slideLine').setAttribute('x2',x2);$('slideLine').setAttribute('y2',y2);$('lineGrab').setAttribute('cy',lineY);$('lineLabel').setAttribute('y',Math.max(15,lineY-12));
+   let dx=lineY-145,half=Math.sqrt(Math.max(0,88*88-dx*dx));let count=Math.abs(dx)>88?0:Math.abs(Math.abs(dx)-88)<1?1:2;
+   $('intA').style.display=count?'':'none';$('intB').style.display=count===2?'':'none';if(count){$('intA').setAttribute('cx',210-half);$('intA').setAttribute('cy',lineY);$('intB').setAttribute('cx',210+half);$('intB').setAttribute('cy',lineY);}
+   $('lineStatus').textContent=count===0?'0 intersections — outside':count===1?'1 intersection — tangent':'2 intersections — secant';
+ }
+ function updateT(){let a=angle*Math.PI/180,x=210+88*Math.cos(a),y=145+88*Math.sin(a),ux=-Math.sin(a),uy=Math.cos(a);$('slideT').setAttribute('cx',x);$('slideT').setAttribute('cy',y);$('slideTLabel').setAttribute('x',x+12);$('slideTLabel').setAttribute('y',y-10);$('slideRadius').setAttribute('x2',x);$('slideRadius').setAttribute('y2',y);$('slideTangent').setAttribute('x1',x-ux*115);$('slideTangent').setAttribute('y1',y-uy*115);$('slideTangent').setAttribute('x2',x+ux*115);$('slideTangent').setAttribute('y2',y+uy*115);let vx=-Math.cos(a),vy=-Math.sin(a),m1={x:x+vx*20,y:y+vy*20},m2={x:m1.x+ux*20,y:m1.y+uy*20},m3={x:x+ux*20,y:y+uy*20};$('slideRight').setAttribute('d',`M${m1.x} ${m1.y} L${m2.x} ${m2.y} L${m3.x} ${m3.y}`);}
+ function updateP(){let dx=pX-210,dy=pY-145,d=Math.hypot(dx,dy);if(d<94){let k=94/d;pX=210+dx*k;pY=145+dy*k;dx=pX-210;dy=pY-145;d=94;}let a=Math.atan2(dy,dx),base=88*88/d,off=88*Math.sqrt(Math.max(0,d*d-88*88))/d;let nx=-Math.sin(a),ny=Math.cos(a);let ax=210+Math.cos(a)*base+nx*off,ay=145+Math.sin(a)*base+ny*off,bx=210+Math.cos(a)*base-nx*off,by=145+Math.sin(a)*base-ny*off;$('slideP').setAttribute('cx',pX);$('slideP').setAttribute('cy',pY);$('slidePLabel').setAttribute('x',pX+12);$('slidePLabel').setAttribute('y',pY-10);$('pointA').setAttribute('cx',ax);$('pointA').setAttribute('cy',ay);$('pointB').setAttribute('cx',bx);$('pointB').setAttribute('cy',by);$('segPA').setAttribute('x1',pX);$('segPA').setAttribute('y1',pY);$('segPA').setAttribute('x2',ax);$('segPA').setAttribute('y2',ay);$('segPB').setAttribute('x1',pX);$('segPB').setAttribute('y1',pY);$('segPB').setAttribute('x2',bx);$('segPB').setAttribute('y2',by);$('tangentStatus').textContent=`PA = PB ≈ ${Math.sqrt(d*d-88*88).toFixed(1)} units`;
+ }
+ if(lineGroup){updateLine();const target=i===7?$('slideLine'):$('lineGrab');target.addEventListener('pointerdown',e=>{dragMode='line';target.setPointerCapture(e.pointerId);});}
+ if(radiusGroup){updateT();$('slideT').addEventListener('pointerdown',e=>{dragMode='T';$('slideT').setPointerCapture(e.pointerId);});}
+ if(tangentGroup){updateP();$('slideP').addEventListener('pointerdown',e=>{dragMode='P';$('slideP').setPointerCapture(e.pointerId);});}
+ svg.addEventListener('pointermove',e=>{if(!dragMode)return;let q=pt(e);if(dragMode==='line'){lineY=Math.max(25,Math.min(265,q.y));updateLine();}else if(dragMode==='T'){angle=Math.atan2(q.y-145,q.x-210);updateT();}else if(dragMode==='P'){pX=Math.max(300,Math.min(405,q.x));pY=Math.max(35,Math.min(255,q.y));updateP();}});
+ svg.addEventListener('pointerup',()=>dragMode=null);svg.addEventListener('pointercancel',()=>dragMode=null);
+}
+function renderMissions(){currentMission=Math.min(currentMission,missions.length-1);const i=currentMission,m=missions[i],box=$('missionList');const was=!!attempted[i];box.innerHTML=`<div class="slide-controls"><span class="pill">${m.title}</span><span class="slide-count">SLIDE ${i+1} OF ${missions.length}</span></div><div class="slide-shell"><div class="diagram-panel">${diagramFor(i)}</div><div class="question-panel"><p class="muted"><b>Observe the diagram.</b> ${m.instruction}</p><p class="q">${m.question}</p><label for="slideAnswer">Your group's answer</label><div class="row"><input id="slideAnswer" type="${m.type==='number'?'number':'text'}" placeholder="Enter your answer" ${was?'disabled':''}><button id="submitSlide" ${was?'disabled':''}>Submit Answer</button></div><div id="slideFeedback" class="${was?'feedback '+(attempted[i].ok?'good':'bad'):'hidden'}">${was?((attempted[i].ok?'Correct! ':'Incorrect. ')+m.explain):''}</div><p class="locked-note">${was?'This answer has been submitted. You cannot try again.':'One attempt only. Check your group’s answer before submitting.'}</p></div></div><div class="slide-controls"><button class="secondary" id="prevSlide" ${i===0?'disabled':''}>← Previous</button><span class="muted">${Object.keys(attempted).length} submitted</span><button class="green" id="nextSlide" ${was?'':'disabled'}>${i===missions.length-1?'View Results':'Next Question →'}</button></div>`;
+ initSlideDiagram(i);$('submitSlide').onclick=()=>checkMission(i);$('prevSlide').onclick=()=>{if(currentMission>0){currentMission--;renderMissions();}};$('nextSlide').onclick=()=>{if(i===missions.length-1){tab('results');}else{currentMission++;renderMissions();}};updateScore();}
+function normalize(s){return s.toLowerCase().replace(/[°\s]/g,'').replace(/centimet(er|re)s?/g,'').replace(/cm/g,'');}
+function checkMission(i){if(attempted[i])return;const raw=$('slideAnswer').value.trim();if(!raw){alert("Enter your group's answer before submitting.");return;}const m=missions[i];const ok=m.type==='number'?Math.abs(Number(raw)-m.answer)<.001:normalize(raw)===normalize(m.answer);answers[i]=raw;attempted[i]={ok};if(ok)done[i]=true;const f=$('slideFeedback');f.className='feedback '+(ok?'good':'bad');f.textContent=(ok?'Correct! ':'Incorrect. ')+m.explain;$('slideAnswer').disabled=true;$('submitSlide').disabled=true;$('nextSlide').disabled=false;const note=document.querySelector('.locked-note');note.textContent='Your answer is locked. Continue to the next question when ready.';updateScore();}
+function updateScore(){const n=Object.keys(attempted).length,c=Object.keys(done).length;$('score').textContent=c+' / 10';$('missionProgress').textContent=n+' / 10';$('progressFill').style.width=(n*10)+'%';}
+$('saveReflection').onclick=()=>{reflections={r1:$('r1').value,r2:$('r2').value,r3:$('r3').value};$('reflectionSaved').classList.remove('hidden');};
+function updateResults(){const n=Object.keys(done).filter(k=>done[k]).length;$('resGroup').textContent=group;$('resMembers').textContent=members;$('resScore').textContent=n+' / 10';$('resCompleted').textContent=n+' / 10';$('resProgress').style.width=(n*10)+'%';$('encouragement').textContent=n===10?'Excellent teamwork! Your group answered all ten questions correctly.':n>=7?'Great work! Review the explanations and keep practicing.':n>=4?'Good effort! Review the circle properties you explored.':'Keep learning! Read each explanation and discuss the diagrams together.';}
+function roundedRect(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineWidth=3;ctx.strokeStyle=stroke;ctx.stroke();}}
+function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight,maxLines=4){const words=String(text||'—').split(/\s+/);let line='',lines=[];for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);if(lines.length>maxLines){lines=lines.slice(0,maxLines);let last=lines[maxLines-1];while(ctx.measureText(last+'…').width>maxWidth&&last.length)last=last.slice(0,-1);lines[maxLines-1]=last+'…';}lines.forEach((v,i)=>ctx.fillText(v,x,y+i*lineHeight));return lines.length;}
+$('download').onclick=async()=>{
+ updateResults();
+ if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+ const W=1400,pad=70,rowH=104,headerH=380,missionH=missions.length*rowH,reflectionH=245,H=headerH+missionH+reflectionH+150;
+ const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#fff9fc';ctx.fillRect(0,0,W,H);
+ // Soft pastel pixel-style header
+ roundedRect(ctx,pad,45,W-pad*2,270,28,'#F7C9D9','#30283D');
+ ctx.fillStyle='#30283D';ctx.textAlign='center';ctx.font='bold 22px "Press Start 2P", monospace';ctx.fillText('MATH10NIK  •  UNIT 3  •  LESSON 19',W/2,100);
+ ctx.font='bold 42px "Press Start 2P", monospace';ctx.fillText('CIRCLE EXPLORER',W/2,165);
+ ctx.font='800 27px Nunito, Arial, sans-serif';ctx.fillText('MOVE, TOUCH, AND DISCOVER!',W/2,215);
+ ctx.font='700 20px Nunito, Arial, sans-serif';ctx.fillText('Group Activity Result',W/2,258);
+ // Summary cards
+ const score=Object.keys(done).filter(k=>done[k]).length,attemptCount=Object.keys(attempted).length;
+ const cardY=345,cardW=(W-pad*2-36)/3;
+ const metrics=[['GROUP',group||'—','#B9E3F5'],['FINAL SCORE',`${score} / 10`,'#CAEBD2'],['QUESTIONS ATTEMPTED',`${attemptCount} / 10`,'#FFE69A']];
+ metrics.forEach((m,i)=>{let x=pad+i*(cardW+18);roundedRect(ctx,x,cardY,cardW,112,18,m[2],'#30283D');ctx.textAlign='left';ctx.fillStyle='#51465D';ctx.font='900 17px Nunito, Arial, sans-serif';ctx.fillText(m[0],x+24,cardY+35);ctx.fillStyle='#30283D';ctx.font='900 34px Nunito, Arial, sans-serif';ctx.fillText(m[1],x+24,cardY+82);});
+ let y=cardY+145;
+ roundedRect(ctx,pad,y,W-pad*2,84,16,'#FFFFFF','#e9dfea');ctx.textAlign='left';ctx.fillStyle='#30283D';ctx.font='900 19px Nunito, Arial, sans-serif';ctx.fillText('GROUP MEMBERS',pad+24,y+31);ctx.font='700 21px Nunito, Arial, sans-serif';wrapCanvasText(ctx,members||'—',pad+24,y+61,W-pad*2-48,25,2);
+ y+=112;roundedRect(ctx,pad,y,W-pad*2,70,14,'#f7fff8','#7bb18b');ctx.fillStyle='#30283D';ctx.font='900 22px Nunito, Arial, sans-serif';ctx.textAlign='center';let encouragement=$('encouragement').textContent;wrapCanvasText(ctx,encouragement,W/2,y+43,W-pad*2-50,26,2);
+ y+=98;ctx.textAlign='left';ctx.fillStyle='#30283D';ctx.font='bold 22px "Press Start 2P", monospace';ctx.fillText('MISSION RECORDS',pad,y);y+=28;
+ missions.forEach((m,i)=>{const was=!!attempted[i],correct=!!done[i],bg=correct?'#f2fff4':was?'#fff2f1':'#FFFFFF';roundedRect(ctx,pad,y,W-pad*2,rowH-12,14,bg,correct?'#9bc9a5':'#e9dfea');ctx.fillStyle='#30283D';ctx.font='900 20px Nunito, Arial, sans-serif';ctx.textAlign='left';ctx.fillText(`MISSION ${i+1}  •  ${m.title.replace(/^Mission \d+ – /,'')}`,pad+22,y+31);
+ ctx.font='700 17px Nunito, Arial, sans-serif';ctx.fillStyle='#51465D';let ans=answers[i]||'(not answered)';wrapCanvasText(ctx,`Answer: ${ans}`,pad+22,y+62,760,21,1);
+ ctx.textAlign='right';ctx.font='900 17px Nunito, Arial, sans-serif';ctx.fillStyle=correct?'#267443':was?'#a04444':'#706879';ctx.fillText(correct?'CORRECT':was?'INCORRECT • ATTEMPT USED':'NOT ATTEMPTED',W-pad-22,y+45);y+=rowH;});
+ y+=8;roundedRect(ctx,pad,y,W-pad*2,reflectionH,18,'#fffafd','#eadde9');ctx.textAlign='left';ctx.fillStyle='#30283D';ctx.font='bold 20px "Press Start 2P", monospace';ctx.fillText('GROUP REFLECTIONS',pad+24,y+42);
+ const refs=[['1. A tangent touches a circle at:', $('r1').value],['2. A secant intersects a circle at:', $('r2').value],['3. The radius at the point of tangency is:', $('r3').value]];
+ refs.forEach((r,i)=>{let yy=y+86+i*48;ctx.font='900 18px Nunito, Arial, sans-serif';ctx.fillStyle='#51465D';ctx.fillText(r[0],pad+24,yy);ctx.font='700 19px Nunito, Arial, sans-serif';ctx.fillStyle='#30283D';wrapCanvasText(ctx,r[1]||'(No response)',pad+540,yy,W-pad-565,23,1);});
+ ctx.textAlign='center';ctx.fillStyle='#706879';ctx.font='700 17px Nunito, Arial, sans-serif';ctx.fillText(`Generated ${new Date().toLocaleString()}  •  Math10Nik Grade 10 Mathematics`,W/2,H-35);
+ canvas.toBlob(blob=>{if(!blob){alert('The PNG could not be created. Please try again.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Math10Nik_Lesson19_Circle_Explorer_Group_Result.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);},'image/png');
+};
+
+/* Geometry simulator */
+const cx=280,cy=225;let radius=125,offset=125,rot=0,tDeg=-55,external=195,drag=null;
+function polar(a,r){let q=a*Math.PI/180;return{x:cx+r*Math.cos(q),y:cy+r*Math.sin(q)}}
+function lineGeom(){let q=rot*Math.PI/180;let nx=-Math.sin(q),ny=Math.cos(q),dx=Math.cos(q),dy=Math.sin(q);let px=cx+nx*offset,py=cy+ny*offset;return{px,py,dx,dy,nx,ny};}
+function renderSim(){radius=+$('radius').value;offset=+$('offset').value;rot=+$('rotation').value;external=+$('external').value;$('radiusText').textContent=radius;$('offsetText').textContent=offset;$('rotationText').textContent=rot+'°';
+$('mainCircle').setAttribute('r',radius);let g=lineGeom(),L=650;$('movableLine').setAttribute('x1',g.px-g.dx*L);$('movableLine').setAttribute('y1',g.py-g.dy*L);$('movableLine').setAttribute('x2',g.px+g.dx*L);$('movableLine').setAttribute('y2',g.py+g.dy*L);
+let delta=radius*radius-offset*offset,count=delta>0.01?2:Math.abs(delta)<=0.01?1:0;let half=Math.sqrt(Math.max(0,delta));let h1={x:g.px+g.dx*half,y:g.py+g.dy*half},h2={x:g.px-g.dx*half,y:g.py-g.dy*half};$('hit1').style.display=count?'':'none';$('hit2').style.display=count===2?'':'none';if(count){$('hit1').setAttribute('cx',h1.x);$('hit1').setAttribute('cy',h1.y);$('hit2').setAttribute('cx',h2.x);$('hit2').setAttribute('cy',h2.y);}
+let cls=count===0?'NO INTERSECTION':count===1?'TANGENT':'SECANT';$('classification').textContent=cls;$('count').textContent=count;$('intersectionCount').textContent=count===1?'1 point of intersection':count+' points of intersection';$('observation').textContent=count===0?'The line is outside the circle. Its distance from the center is greater than the radius.':count===1?'The line touches the circle at exactly one point. Its distance from the center equals the radius.':'The line passes through the circle and intersects it at two points. Its distance from the center is less than the radius.';
+let T=polar(tDeg,radius);$('Tpoint').setAttribute('cx',T.x);$('Tpoint').setAttribute('cy',T.y);$('Tlabel').setAttribute('x',T.x+12);$('Tlabel').setAttribute('y',T.y-12);
+$('radiusLine').setAttribute('x1',cx);$('radiusLine').setAttribute('y1',cy);$('radiusLine').setAttribute('x2',T.x);$('radiusLine').setAttribute('y2',T.y);
+let tangentAngle=(tDeg+90)*Math.PI/180,ux=Math.cos(tangentAngle),uy=Math.sin(tangentAngle);$('tangentLine').setAttribute('x1',T.x-ux*105);$('tangentLine').setAttribute('y1',T.y-uy*105);$('tangentLine').setAttribute('x2',T.x+ux*105);$('tangentLine').setAttribute('y2',T.y+uy*105);
+let vx=(cx-T.x)/radius,vy=(cy-T.y)/radius,tx=ux,ty=uy;let m1={x:T.x+vx*22,y:T.y+vy*22},m2={x:m1.x+tx*22,y:m1.y+ty*22},m3={x:T.x+tx*22,y:T.y+ty*22};$('rightMark').setAttribute('d',`M${m1.x} ${m1.y} L${m2.x} ${m2.y} L${m3.x} ${m3.y}`);$('rightAngle').textContent='90°';
+// Two tangent lengths from external point on horizontal axis, with external point P at x=cx+external.
+let px=cx+external,py=cy;let dist=Math.hypot(px-cx,py-cy),len=Math.sqrt(Math.max(0,dist*dist-radius*radius));$('Ppoint').setAttribute('cx',px);$('Ppoint').setAttribute('cy',py);$('Plabel').setAttribute('x',px+11);$('Plabel').setAttribute('y',py-12);$('external').value=external;$('pa').textContent=len.toFixed(1)+' units';$('pb').textContent=len.toFixed(1)+' units';
+}
+['radius','offset','rotation','external'].forEach(id=>$(id).addEventListener('input',renderSim));
+$('resetSim').onclick=()=>{$('radius').value=125;$('offset').value=125;$('rotation').value=0;$('external').value=195;tDeg=-55;renderSim();};
+$('Tpoint').addEventListener('pointerdown',e=>{drag='T';$('Tpoint').setPointerCapture(e.pointerId);});
+$('Tpoint').addEventListener('pointermove',e=>{if(drag!=='T')return;const rect=$('sim').getBoundingClientRect(),x=(e.clientX-rect.left)*600/rect.width,y=(e.clientY-rect.top)*470/rect.height;tDeg=Math.atan2(y-cy,x-cx)*180/Math.PI;renderSim();});
+$('Tpoint').addEventListener('pointerup',()=>drag=null);$('Tpoint').addEventListener('pointercancel',()=>drag=null);
+renderSim();
+</script>
+</body>
+</html>
