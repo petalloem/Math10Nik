@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probability Rescue! | Math10Nik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFE69A;--ly:#FFF4CC;--p:#F7C9D9;--b:#B9E3F5;--g:#CAEBD2;--ink:#292936;--paper:#fffdf6;--line:#353544}
+*{box-sizing:border-box}body{margin:0;background:var(--ly);color:var(--ink);font:16px/1.55 Nunito,sans-serif}
+.wrap{width:min(1000px,92%);margin:auto}header{background:var(--y);border-bottom:2px solid var(--ink);padding:15px 0}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font:10px/1.8 'Press Start 2P'}.brand span{color:#bd5278}
+.tag,.pill{border:2px solid var(--ink);border-radius:7px;padding:6px 10px;background:#fff;font-size:.8rem;font-weight:900}
+main{padding:32px 0 50px}.panel{background:var(--paper);border:2px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:clamp(20px,5vw,46px)}
+.kicker{font-size:.8rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#795a16}
+h1{font:clamp(18px,3vw,30px)/1.7 'Press Start 2P';margin:12px 0}h1 span{color:#bd5278}
+.subtitle{font-size:1.25rem;font-weight:900}.intro{color:#555568;max-width:570px}
+.rule{display:inline-block;background:var(--y);border:2px solid var(--ink);border-radius:8px;padding:10px 14px;font-weight:900;margin:8px 0 16px}
+button{font:800 1rem Nunito,sans-serif;cursor:pointer}.primary,.secondary{border:2px solid var(--ink);border-radius:8px;padding:11px 17px;box-shadow:3px 3px 0 var(--ink)}
+.primary{background:var(--p)}.secondary{background:#fff}.primary:hover,.secondary:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.art{min-height:240px;background:#fff8dc;border:2px dashed #b99546;border-radius:10px;display:grid;place-items:center;padding:12px}
+.art svg{width:min(100%,290px);image-rendering:pixelated}.caption,.small{font-size:.82rem;color:#686879;font-weight:800}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 14px}.section-head h2{font:12px/1.8 'Press Start 2P';margin:0}
+.progress{width:180px}.progress-label{text-align:right;font-size:.8rem;font-weight:900}.track{height:10px;background:white;border:1px solid var(--ink);border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:#8dcfa1;transition:width .2s}
+.lab{padding:clamp(18px,4vw,30px)}.question-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.pill{background:var(--b)}
+.question{font-size:1.2rem;font-weight:900;margin:18px 0 6px}.context{color:#555568;margin:0 0 15px}
+.visual{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;background:#fff8dc;border:2px dashed #d0b66f;border-radius:9px;padding:14px;margin:15px 0}
+.visual-item{min-width:48px;min-height:48px;display:grid;place-items:center;background:white;border:2px solid var(--ink);border-radius:7px;font-size:1.5rem}.visual-item.good{background:var(--g)}.visual-item.bad{background:var(--p)}
+.visual-note{width:100%;text-align:center;font-size:.82rem;font-weight:800;color:#686879}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}.answer{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;background:white;border:2px solid var(--ink);border-radius:8px;box-shadow:2px 2px 0 #aaa;font-weight:900}
+.letter{background:var(--y);border:1px solid var(--ink);border-radius:5px;padding:2px 8px}.answer:hover:not(:disabled){background:#fff9e8}.answer:disabled{cursor:default;opacity:.85}.answer.correct{background:var(--g);opacity:1}.answer.wrong{background:var(--p);opacity:1}
+.feedback{display:none;padding:14px;border:2px solid var(--ink);border-radius:9px;background:#f4fbf5;margin:14px 0}.feedback.show{display:block}.feedback.wrongbox{background:#fff1f4}.feedback h3{margin:0 0 5px}.feedback ol{margin:8px 0 0;padding-left:22px}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+#finish{display:none;text-align:center;padding:28px}#finish.show{display:block}.score{font:clamp(25px,5vw,40px) 'Press Start 2P';color:#397a50;margin:18px 0}.review{background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px;margin:8px 0;text-align:left}
+footer{text-align:center;color:#686879;font-size:.8rem;padding:20px}.hidden{display:none!important}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.progress{width:100%}.progress-label{text-align:left}.answers{grid-template-columns:1fr}h1{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="wrap nav"><div class="brand">Math<span>10</span>Nik<br>Learning Space</div><div class="tag">GRADE 10 · TERM 3</div></div></header>
+<main class="wrap">
+<section id="intro" class="panel hero"><div><div class="kicker">A mini probability mission</div><h1>PROBABILITY <span>RESCUE!</span></h1>
+<div class="subtitle">Can you find the chance that an event will NOT happen?</div>
+<p class="intro">Use the complement rule to solve five everyday probability challenges. Study each visual, choose your answer, and read the solution after you respond.</p>
+<div class="rule">P(not A) = 1 − P(A)</div><br><button class="primary" id="startBtn">Start the rescue →</button>
+<p class="caption">5 challenges · Instant feedback · Step-by-step solutions</p></div>
+<div class="art"><svg viewBox="0 0 240 220" role="img" aria-label="Pixel-art math explorer holding a die">
+<rect x="25" y="190" width="190" height="9" fill="#a8d59b"/><rect x="75" y="178" width="90" height="7" fill="#d9c98d"/>
+<rect x="78" y="43" width="76" height="18" fill="#38354b"/><rect x="68" y="55" width="18" height="42" fill="#38354b"/><rect x="146" y="55" width="18" height="42" fill="#38354b"/><rect x="86" y="34" width="58" height="12" fill="#38354b"/>
+<rect x="82" y="57" width="68" height="65" fill="#f2bd91"/><rect x="74" y="70" width="8" height="34" fill="#f2bd91"/><rect x="150" y="70" width="8" height="34" fill="#f2bd91"/>
+<rect x="96" y="78" width="8" height="8" fill="#292936"/><rect x="130" y="78" width="8" height="8" fill="#292936"/><rect x="108" y="100" width="24" height="6" fill="#bd5278"/>
+<rect x="72" y="124" width="88" height="49" fill="#9ed7ed"/><rect x="62" y="134" width="10" height="30" fill="#9ed7ed"/><rect x="160" y="134" width="10" height="30" fill="#9ed7ed"/><rect x="90" y="128" width="52" height="12" fill="#fff4cc"/>
+<rect x="84" y="173" width="26" height="12" fill="#55516a"/><rect x="126" y="173" width="26" height="12" fill="#55516a"/>
+<rect x="54" y="137" width="20" height="12" fill="#f2bd91"/><rect x="44" y="129" width="12" height="18" fill="#f2bd91"/>
+<rect x="157" y="104" width="57" height="57" rx="3" fill="#f7c9d9" stroke="#292936" stroke-width="4"/>
+<g fill="#292936"><rect x="167" y="114" width="8" height="8"/><rect x="196" y="114" width="8" height="8"/><rect x="181" y="128" width="8" height="8"/><rect x="167" y="143" width="8" height="8"/><rect x="196" y="143" width="8" height="8"/></g>
+<rect x="25" y="48" width="10" height="10" fill="#ffe69a"/><rect x="201" y="48" width="10" height="10" fill="#b9e3f5"/></svg><div class="caption">Your probability guide is ready!</div></div></section>
+<section id="game" class="hidden"><div class="section-head"><h2>THE RESCUE CHALLENGES</h2><div class="progress"><div class="progress-label" id="progressLabel">Challenge 1 of 5</div><div class="track"><div class="fill" id="progressFill"></div></div></div></div>
+<div class="panel lab"><div class="question-top"><span class="pill">COMPLEMENT RULE</span><span class="small" id="scoreLabel">Correct: 0 / 5</span></div>
+<div class="question" id="questionText"></div><p class="context" id="contextText"></p><div class="visual" id="visual"></div>
+<div class="small">Choose the probability of the event NOT happening.</div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><span class="small" id="hint">The complement is everything outside event A.</span><button class="primary hidden" id="nextBtn">Next challenge →</button></div></div></section>
+<section id="finish" class="panel"><div class="kicker">Mission complete</div><h2>RESCUE COMPLETE!</h2><div class="score" id="finalScore">0 / 5</div><p id="finalMessage"></p><div id="reviewList"></div>
+<div class="actions" style="justify-content:center"><button class="primary" id="restartBtn">Try again ↻</button><button class="secondary" onclick="window.print()">Print results</button></div></section>
+</main><footer>Math10Nik Learning Space · Grade 10 Mathematics · Term 3</footer>
+<script>
+const challenges=[
+{q:"A bag contains 10 marbles. 4 are blue and 6 are yellow. One marble is picked at random. What is the probability that it is NOT blue?",context:"Event A = picking a blue marble. Find the probability of picking any marble that is not blue.",visual:'<span class="visual-item bad">🔵</span>'.repeat(4)+'<span class="visual-item good">🟡</span>'.repeat(6)+'<div class="visual-note">4 blue marbles · 6 yellow marbles · 10 total</div>',options:["4/10 = 0.4","6/10 = 0.6","1/10 = 0.1","10/4 = 2.5"],correct:1,steps:["P(A) = P(blue) = 4/10 = 0.4.","P(not A) = 1 − P(A).","1 − 0.4 = 0.6, or 6/10."],answer:"6/10 = 0.6"},
+{q:"A fair six-sided die is rolled once. What is the probability of NOT rolling a 6?",context:"Event A = rolling a 6. A fair die has six equally likely outcomes.",visual:["⚀","⚁","⚂","⚃","⚄","⚅"].map((x,i)=>`<span class="visual-item ${i===5?'bad':''}">${x}</span>`).join("")+'<div class="visual-note">One outcome is a 6; five outcomes are not 6.</div>',options:["1/6","1/2","5/6","6/5"],correct:2,steps:["P(A) = P(rolling a 6) = 1/6.","P(not A) = 1 − P(A).","1 − 1/6 = 5/6."],answer:"5/6"},
+{q:"The weather report says there is a 30% chance of rain tomorrow. What is the probability that it will NOT rain?",context:"Event A = rain tomorrow. The chance of rain is given as 30%.",visual:'<span class="visual-item bad">🌧️</span><span class="visual-item good">☀️</span><div class="visual-note">Rain: 30% · Not rain: the remaining probability</div>',options:["30%","50%","70%","100%"],correct:2,steps:["P(A) = P(rain) = 30% = 0.30.","P(not A) = 1 − 0.30.","1 − 0.30 = 0.70 = 70%."],answer:"70%"},
+{q:"A classroom raffle has 25 tickets. 7 tickets win a prize. If one ticket is drawn, what is the probability that it will NOT win?",context:"Event A = drawing a winning ticket. Every ticket has an equal chance of being drawn.",visual:'<span class="visual-item bad">★</span>'.repeat(3)+'<span class="visual-item good">?</span>'.repeat(4)+'<div class="visual-note">7 winning tickets · 18 non-winning tickets · 25 tickets total</div>',options:["7/25","18/25","7/18","25/7"],correct:1,steps:["P(A) = P(win) = 7/25.","P(not A) = 1 − 7/25.","25/25 − 7/25 = 18/25."],answer:"18/25"},
+{q:"A spinner is divided into 8 equal sections. 3 sections are green. What is the probability that it will NOT land on green?",context:"Event A = landing on green. All 8 sections are equally likely.",visual:'<span class="visual-item good">🟩</span>'.repeat(3)+'<span class="visual-item">🟨</span>'.repeat(5)+'<div class="visual-note">3 green sections · 5 sections are not green</div>',options:["3/8","5/8","1/8","8/3"],correct:1,steps:["P(A) = P(green) = 3/8.","P(not A) = 1 − 3/8.","8/8 − 3/8 = 5/8."],answer:"5/8"}
+];
+let index=0,score=0,locked=false,results=[];const el=id=>document.getElementById(id);
+function start(){el("intro").classList.add("hidden");el("finish").classList.remove("show");el("game").classList.remove("hidden");index=0;score=0;results=[];render()}
+function render(){locked=false;let c=challenges[index];el("progressLabel").textContent=`Challenge ${index+1} of 5`;el("progressFill").style.width=`${index/5*100}%`;el("scoreLabel").textContent=`Correct: ${score} / 5`;el("questionText").textContent=c.q;el("contextText").textContent=c.context;el("visual").innerHTML=c.visual;el("feedback").className="feedback";el("feedback").innerHTML="";el("nextBtn").classList.add("hidden");el("hint").textContent="Remember: the complement is everything outside event A.";el("answers").innerHTML="";
+c.options.forEach((option,i)=>{let b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${option}</span>`;b.addEventListener("click",()=>choose(i));el("answers").appendChild(b)})}
+function choose(choice){if(locked)return;locked=true;let c=challenges[index],ok=choice===c.correct;if(ok)score++;results.push({correct:ok,chosen:c.options[choice]});[...el("answers").children].forEach((b,i)=>{b.disabled=true;if(i===c.correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});
+let box=el("feedback");box.className="feedback show "+(ok?"":"wrongbox");box.innerHTML=`<h3>${ok?"✓ Correct! Great work.":"Not quite — let’s work it out."}</h3><p>${ok?"You found the complement correctly.":`Your answer: ${c.options[choice]}. The correct answer is ${c.answer}.`}</p><strong>Step-by-step solution:</strong><ol>${c.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`;
+el("scoreLabel").textContent=`Correct: ${score} / 5`;el("progressFill").style.width=`${(index+1)/5*100}%`;el("hint").textContent=ok?"Nice work. Keep going!":"Review the steps, then continue.";el("nextBtn").textContent=index===4?"See my results →":"Next challenge →";el("nextBtn").classList.remove("hidden")}
+function next(){if(!locked)return;if(index<4){index++;render()}else finish()}
+function finish(){el("game").classList.add("hidden");el("finish").classList.add("show");el("finalScore").textContent=`${score} / 5`;el("finalMessage").textContent=score===5?"Perfect rescue! You have mastered the complement rule.":score>=3?"Good effort! Review any missed solutions and keep practicing.":"Keep practicing. Subtract P(A) from 1 to find P(not A).";el("reviewList").innerHTML=challenges.map((c,i)=>`<div class="review"><strong>Challenge ${i+1}:</strong> ${results[i].correct?"✓ Correct":"✗ Review"}<br><span class="small">Correct answer: ${c.answer}</span></div>`).join("")}
+el("startBtn").addEventListener("click",start);el("nextBtn").addEventListener("click",next);el("restartBtn").addEventListener("click",start);
+</script></body></html>
