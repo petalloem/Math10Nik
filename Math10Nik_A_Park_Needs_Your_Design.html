@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math10Nik | A Park Needs Your Design!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pixelify+Sans:wght@600;700&display=swap');
+:root{
+ --sky:#D9EFFA;--blue:#B9DFF2;--pink:#F8DDE8;--yellow:#FFF1B8;--mint:#D8F0DF;
+ --navy:#26364A;--muted:#60758A;--white:#fff;--line:#d8e5ed;--shadow:0 14px 36px rgba(38,54,74,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:'Nunito',Arial,sans-serif;color:var(--navy);background:#edf7fc}
+button{font:inherit;cursor:pointer}
+.app{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#fff;border-bottom:1px solid var(--line);gap:12px}
+.brand{font:700 15px 'Pixelify Sans',monospace;letter-spacing:.3px;color:#38536b}
+.brand span{color:#e28ba9}
+.top-actions{display:flex;gap:8px;align-items:center}
+.toolbtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;color:var(--navy);font-weight:800;font-size:13px}
+.toolbtn:hover,.navbtn:hover{background:#f3f9fc;transform:translateY(-1px)}
+.progress-wrap{height:5px;background:#e5eef3;flex:none}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#8bc9e8,#e9a9c1,#a9d9b6);transition:width .3s}
+.stage{flex:1;min-height:0;display:grid;place-items:center;padding:18px;overflow:auto}
+.slide{width:min(1200px,100%);height:min(675px,100%);min-height:480px;aspect-ratio:16/9;background:#fff;border:1px solid #e4edf2;border-radius:24px;box-shadow:var(--shadow);padding:clamp(22px,3.2vw,44px);overflow:auto;position:relative;animation:enter .24s ease}
+@keyframes enter{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:var(--sky);opacity:.42;right:-85px;top:-100px;pointer-events:none}
+.slide h1,.slide h2,.slide h3,.slide p,.slide ul,.slide ol{position:relative}
+.kicker{font:700 12px 'Pixelify Sans',monospace;letter-spacing:.8px;text-transform:uppercase;color:#62839a;margin:0 0 12px}
+h1{font-size:clamp(32px,5vw,58px);line-height:1.08;margin:0 0 14px;letter-spacing:-1.5px}
+h2{font-size:clamp(25px,3.2vw,39px);line-height:1.12;margin:0 0 18px;letter-spacing:-.8px}
+h3{font-size:19px;margin:0 0 9px}
+p{font-size:clamp(15px,1.45vw,19px);line-height:1.48;margin:8px 0;color:#40546a}
+ul,ol{padding-left:23px;margin:9px 0;color:#40546a;font-size:clamp(14px,1.3vw,17px);line-height:1.55}
+li{margin:3px 0}
+.subtitle{font-size:clamp(17px,2vw,24px);color:#587188;max-width:650px}
+.pill{display:inline-flex;padding:7px 12px;border-radius:99px;background:var(--yellow);font-weight:900;font-size:12px;letter-spacing:.4px;margin:4px 5px 4px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.card{background:#f8fbfd;border:1px solid #e4edf2;border-radius:18px;padding:18px;min-width:0}
+.card.pink{background:var(--pink)}.card.blue{background:var(--sky)}.card.yellow{background:var(--yellow)}.card.mint{background:var(--mint)}
+.card p{font-size:15px;margin:5px 0}
+.formula{font-size:clamp(21px,2.6vw,31px);font-weight:900;letter-spacing:.2px;background:#fff7d9;border:1px solid #f2e4a8;border-radius:14px;padding:13px 16px;text-align:center;margin:12px 0;color:#31445a}
+.answer{background:var(--mint);border:1px solid #c5e4ce;border-radius:14px;padding:12px 16px;font-size:20px;font-weight:900;margin-top:10px}
+.steps{display:grid;gap:9px;margin-top:12px}
+.step{background:#f7fafc;border-left:4px solid #a9d9b6;padding:10px 14px;border-radius:10px;font-size:16px;font-weight:700}
+.visual{background:#f4fafe;border:1px solid #e0edf4;border-radius:18px;padding:10px;display:grid;place-items:center;min-height:230px}
+.visual svg{width:100%;height:auto;max-height:390px}
+.caption{font-size:12px;color:var(--muted);text-align:center;margin-top:7px}
+.callout{padding:16px 18px;border-radius:16px;background:var(--sky);font-weight:800;font-size:18px;margin-top:12px}
+.small{font-size:13px;color:var(--muted)}
+.big-number{font-size:42px;font-weight:900;color:#4b87a8}
+.footer{height:62px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#fff;border-top:1px solid var(--line);gap:12px}
+.navgroup{display:flex;align-items:center;gap:10px}
+.navbtn{border:0;border-radius:13px;padding:11px 18px;background:#dff0f8;color:#29445c;font-weight:900;min-width:104px}
+.navbtn.primary{background:#f3cddd}
+.navbtn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.counter{font-weight:900;color:#5d7489;font-size:14px;min-width:70px;text-align:center}
+.overview{position:fixed;inset:0;background:rgba(30,48,65,.55);z-index:10;display:none;padding:5vh 5vw}
+.overview.open{display:block}
+.overview-panel{height:100%;background:#f8fcfe;border-radius:22px;padding:22px;display:flex;flex-direction:column;box-shadow:0 20px 60px #1d334455}
+.overview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.overview-head h2{font-size:24px;margin:0}
+.thumbs{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;padding:4px}
+.thumb{background:#fff;border:2px solid #e1eaf0;border-radius:14px;padding:13px;text-align:left;min-height:104px;color:var(--navy)}
+.thumb.active{border-color:#75b8d7;background:#edf8fd}
+.thumb b{display:block;font-size:11px;color:#7290a5;margin-bottom:8px}
+.thumb span{font-size:14px;font-weight:900}
+.close{border:0;background:#f7dce7;border-radius:11px;padding:9px 14px;font-weight:900;color:var(--navy)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;height:100%}
+.hero .visual{background:linear-gradient(145deg,#e7f6fc,#fff4f7);min-height:350px}
+.park-label{font-size:12px;font-weight:900;fill:#26364A}
+.section-tag{font:700 11px 'Pixelify Sans',monospace;color:#64879d;margin-bottom:8px}
+.formula-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.formula-list .card{padding:15px}
+.formula-list .formula{font-size:18px;margin:7px 0;padding:9px}
+.center{text-align:center}
+.two-col-content{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.question-card{padding:16px;background:#fff;border:1px solid #e2ebf0;border-radius:16px}
+@media(max-width:760px){
+ .topbar{padding:0 10px;height:48px}.brand{font-size:12px}.toolbtn{padding:7px 9px;font-size:11px}
+ .stage{padding:8px}.slide{min-height:0;height:100%;border-radius:16px;padding:22px 18px}
+ .grid2,.grid3,.grid5,.hero,.two-col-content,.formula-list{grid-template-columns:1fr}
+ .hero .visual{min-height:240px}.visual{min-height:190px}
+ .footer{padding:0 10px;height:58px}.navbtn{min-width:0;padding:10px 13px}.counter{min-width:56px}
+ h1{font-size:34px}h2{font-size:27px}
+}
+@media(max-height:600px) and (min-width:761px){.slide{height:100%;min-height:0;padding:22px 30px}.stage{padding:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <div class="brand">Math10<span>Nik</span></div>
+  <div class="top-actions">
+   <button class="toolbtn" id="overviewBtn" aria-label="Open slide overview">▦ Overview</button>
+   <button class="toolbtn" id="fullscreenBtn" aria-label="Enter fullscreen">⛶ Fullscreen</button>
+  </div>
+ </header>
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+ <main class="stage"><section class="slide" id="slide" aria-live="polite"></section></main>
+ <footer class="footer">
+  <div class="navgroup"><button class="navbtn" id="prevBtn">← Previous</button></div>
+  <div class="counter" id="counter">1 / 22</div>
+  <div class="navgroup"><button class="navbtn primary" id="nextBtn">Next →</button></div>
+ </footer>
+</div>
+<div class="overview" id="overview" role="dialog" aria-modal="true" aria-label="Slide overview">
+ <div class="overview-panel">
+  <div class="overview-head"><h2>Slide Overview</h2><button class="close" id="closeOverview">Close ✕</button></div>
+  <div class="thumbs" id="thumbs"></div>
+ </div>
+</div>
+<script>
+const parkSVG = (labels=true) => `<svg viewBox="0 0 560 390" role="img" aria-label="Overhead illustration of a circular community park">
+ <defs><clipPath id="parkClip"><circle cx="275" cy="190" r="145"/></clipPath></defs>
+ <rect x="10" y="10" width="540" height="370" rx="24" fill="#e7f5fb"/>
+ <path d="M30 75 H530 M30 310 H530" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+ <path d="M80 20 L480 370 M480 20 L80 370" stroke="#f8f1dd" stroke-width="12" opacity=".8"/>
+ <circle cx="275" cy="190" r="155" fill="#d8f0df" stroke="#78b99a" stroke-width="5"/>
+ <circle cx="275" cy="190" r="145" fill="#b9dfc8"/>
+ <g clip-path="url(#parkClip)">
+  <path d="M275 190 L275 45 A145 145 0 0 1 420 190 Z" fill="#f7cddd" stroke="#fff" stroke-width="3"/>
+  <path d="M275 190 L130 190 A145 145 0 0 0 275 335 Z" fill="#b9dff2" stroke="#fff" stroke-width="3"/>
+  <path d="M130 190 A145 145 0 0 1 420 190" fill="none" stroke="#fff" stroke-width="5"/>
+  <path d="M275 45 L275 335 M130 190 H420" stroke="#fff" stroke-width="12"/>
+  <path d="M275 190 L390 102" stroke="#fff" stroke-width="9"/>
+ </g>
+ <circle cx="275" cy="190" r="42" fill="#b9dff2" stroke="#4d91b5" stroke-width="5"/>
+ <circle cx="275" cy="190" r="25" fill="#fff" stroke="#7cb5d1" stroke-width="4"/>
+ <circle cx="275" cy="190" r="8" fill="#83c9e8"/>
+ <path d="M275 190 L275 45" stroke="#486e89" stroke-width="2.5" stroke-dasharray="5 5"/>
+ <path d="M275 190 L420 190" stroke="#486e89" stroke-width="2.5" stroke-dasharray="5 5"/>
+ <path d="M435 70 L485 30 M435 70 L435 115" stroke="#e19bb6" stroke-width="7" stroke-linecap="round"/>
+ <path d="M435 70 L485 30" stroke="#fff" stroke-width="2"/>
+ <g fill="#fff" stroke="#79ad8c" stroke-width="2"><circle cx="160" cy="95" r="11"/><circle cx="375" cy="285" r="11"/><circle cx="150" cy="270" r="9"/><circle cx="390" cy="110" r="9"/></g>
+ ${labels?`<g class="park-label"><text x="290" y="180">Fountain</text><text x="330" y="90">Sector garden</text><text x="130" y="240">Segment area</text><text x="30" y="355">Intersecting pathways</text><text x="420" y="130">Tangent path</text></g>`:''}
+ </svg>`;
+const circleDiagram = (kind) => {
+ const base=`<circle cx="200" cy="155" r="112" fill="#e5f3f9" stroke="#4f819e" stroke-width="3"/>`;
+ const point=(x,y,t,dx=8,dy=-8)=>`<circle cx="${x}" cy="${y}" r="4" fill="#26364a"/><text x="${x+dx}" y="${y+dy}" class="lbl">${t}</text>`;
+ let content='';
+ if(kind==='central') content=`<path d="M200 155 L200 43 M200 155 L296 101" stroke="#365f7a" stroke-width="3"/><path d="M200 43 A112 112 0 0 1 296 101" fill="none" stroke="#e59ab6" stroke-width="7"/><path d="M200 155 L230 155 A30 30 0 0 0 226 140" fill="none" stroke="#e59ab6" stroke-width="2"/>${point(200,155,'O',-18,18)}${point(200,43,'A',-17,-7)}${point(296,101,'B',8,-5)}<text x="225" y="135" class="lbl">θ</text>`;
+ if(kind==='inscribed') content=`<path d="M200 155 L200 43 M200 155 L296 101" stroke="#365f7a" stroke-width="3"/><path d="M88 155 L200 43 L312 155" stroke="#365f7a" stroke-width="3" fill="none"/><path d="M88 155 A112 112 0 0 1 312 155" fill="none" stroke="#e59ab6" stroke-width="7"/>${point(200,43,'A',-17,-7)}${point(312,155,'B',8,0)}${point(88,155,'C',-17,0)}<text x="188" y="72" class="lbl">½ arc AB</text>`;
+ if(kind==='chords') content=`<path d="M103 75 L294 238 M296 75 L105 238" stroke="#365f7a" stroke-width="4"/><circle cx="200" cy="155" r="5" fill="#e28ba9"/>${point(103,75,'A',-15,-8)}${point(294,238,'B',8,12)}${point(296,75,'C',8,-8)}${point(105,238,'D',-18,12)}<path d="M103 75 A112 112 0 0 1 296 75" fill="none" stroke="#e59ab6" stroke-width="5"/><path d="M105 238 A112 112 0 0 0 294 238" fill="none" stroke="#e9c96d" stroke-width="5"/>${point(200,155,'E',8,-8)}`;
+ if(kind==='secants') content=`<circle cx="200" cy="155" r="112" fill="#e5f3f9" stroke="#4f819e" stroke-width="3"/><path d="M30 30 L320 200 M30 280 L320 110" stroke="#365f7a" stroke-width="3"/><path d="M200 43 A112 112 0 0 1 304 196" fill="none" stroke="#e59ab6" stroke-width="6"/><path d="M90 240 A112 112 0 0 0 303 112" fill="none" stroke="#e9c96d" stroke-width="6"/><circle cx="30" cy="30" r="4" fill="#26364a"/><text x="14" y="20" class="lbl">P</text>`;
+ if(kind==='tangent') content=`<path d="M88 267 L312 267" stroke="#365f7a" stroke-width="4"/><path d="M200 155 L200 267" stroke="#e28ba9" stroke-width="4"/><path d="M200 250 h17 v17" fill="none" stroke="#26364a" stroke-width="2"/>${point(200,155,'O',8,-8)}${point(200,267,'T',8,15)}<text x="230" y="255" class="lbl">90°</text>`;
+ if(kind==='sector') content=`<path d="M200 155 L200 43 A112 112 0 0 1 312 155 Z" fill="#f7cddd" stroke="#365f7a" stroke-width="2"/><path d="M200 155 L200 43 M200 155 L312 155" stroke="#365f7a" stroke-width="3"/>${point(200,155,'O',-18,18)}<text x="207" y="100" class="lbl">r</text><text x="255" y="145" class="lbl">θ</text>`;
+ if(kind==='segment') content=`<path d="M88 155 A112 112 0 0 1 312 155 Z" fill="#f7cddd" stroke="none"/><path d="M88 155 A112 112 0 0 0 312 155 Z" fill="#b9dff2" stroke="none"/><path d="M88 155 L312 155" stroke="#365f7a" stroke-width="4"/><text x="170" y="118" class="lbl">Minor segment</text><text x="170" y="215" class="lbl">Major segment</text>`;
+ return `<svg viewBox="0 0 400 310" role="img" aria-label="${kind} circle diagram"><style>.lbl{font:700 13px Nunito,Arial;fill:#26364a}</style>${base}${content}</svg>`;
+};
+const slides = [
+{title:"A Park Needs Your Design!",section:"Math10Nik • Grade 10 Mathematics",html:`<div class="hero"><div><div class="kicker">Math10Nik • Grade 10 Mathematics</div><h1>A Park Needs Your Design!</h1><p class="subtitle">Discovering the Mathematics Behind Circles, Pathways, and Landscapes</p><div style="margin-top:20px"><span class="pill">Circle Theorems</span><span class="pill">Chords & Secants</span><span class="pill">Sectors & Segments</span></div><p class="small" style="margin-top:22px">A visual mathematics lesson</p></div><div class="visual">${parkSVG(true)}</div></div>`},
+{title:"A Community Park Needs Your Design!",section:"The design challenge",html:`<div class="kicker">The Design Challenge</div><h2>A Community Park Needs Your Design!</h2><div class="grid2"><div><p>Your community is planning to build a circular park. The design includes:</p><ul><li>A circular fountain at the center</li><li>A sector-shaped garden</li><li>A landscaped region shaped like a segment</li><li>Two pathways that meet outside the circular park</li><li>A tangent pathway that touches the circular fountain</li></ul><div class="callout">How can mathematics help us design the park accurately?</div><p>Circles are not only geometric figures. They are useful in real-life planning and construction.</p></div><div class="visual">${parkSVG(true)}</div></div>`},
+{title:"Before We Begin...",section:"Think about it",html:`<div class="kicker">Think About It!</div><h2>Before We Begin...</h2><div class="grid2"><div class="question-card"><span class="big-number">01</span><p>Where can you see a circle in this park design?</p></div><div class="question-card"><span class="big-number">02</span><p>Which parts of the park can be represented by sectors and segments?</p></div><div class="question-card"><span class="big-number">03</span><p>How can we determine the lengths of the pathways?</p></div><div class="question-card"><span class="big-number">04</span><p>Which mathematical concepts can help us make the design accurate?</p></div></div><div class="callout">To solve the design challenge, we need to revisit important concepts about circles.</div>`},
+{title:"Angles Tell Us About Arcs",section:"Section 1 • Angles and arcs",html:`<div class="kicker">Section 1 • Angles and Arcs</div><h2>Angles Tell Us About Arcs</h2><div class="grid2"><div class="card pink"><h3>Central Angle</h3><ul><li>Its vertex is located at the center of the circle.</li><li>Its sides are radii of the circle.</li><li>Its measure is equal to the measure of its intercepted arc.</li></ul><div class="formula">m∠AOB = m⌢AB</div></div><div class="card blue"><h3>Inscribed Angle</h3><ul><li>Its vertex lies on the circle.</li><li>Its sides are chords of the circle.</li><li>Its measure is half the measure of its intercepted arc.</li></ul><div class="formula">m∠ACB = ½ m⌢AB</div></div></div><div class="grid2" style="margin-top:12px"><div class="visual">${circleDiagram('central')}<div class="caption">Central angle: vertex O is at the center.</div></div><div class="visual">${circleDiagram('inscribed')}<div class="caption">Inscribed angle: vertex C lies on the circle.</div></div></div>`},
+{title:"The Inscribed Angle Theorem",section:"Section 1 • Angles and arcs",html:`<div class="kicker">Section 1 • Angles and Arcs</div><h2>The Inscribed Angle Theorem</h2><div class="grid2"><div><p>The measure of an inscribed angle is one-half the measure of its intercepted arc.</p><div class="formula">∠ACB = ½ m(arc AB)</div><p>When a central angle and an inscribed angle intercept the same arc, the central angle is twice the inscribed angle.</p><div class="formula">Central Angle = 2 × Inscribed Angle</div></div><div class="visual">${circleDiagram('inscribed')}</div></div><div class="card yellow" style="margin-top:12px"><h3>Worked Example</h3><p><b>Given:</b> Measure of intercepted arc AB = 120°.</p><p><b>Find:</b> Measure of inscribed angle ACB.</p><div class="steps"><div class="step">m∠ACB = ½(120°)</div><div class="step">m∠ACB = 60°</div></div><div class="answer">Final Answer: 60°</div></div><p class="small">The central angle and inscribed angle relationship applies when both angles intercept the same arc.</p>`},
+{title:"When Chords Intersect Inside a Circle",section:"Section 2 • Intersecting lines and angles",html:`<div class="kicker">Section 2 • Intersecting Lines and Angles</div><h2>When Chords Intersect Inside a Circle</h2><div class="grid2"><div><p>When two chords intersect inside a circle, the angle formed is equal to one-half the sum of the measures of the arcs intercepted by the angle and its vertical angle.</p><div class="formula">m∠ = ½(Arc 1 + Arc 2)</div><p>Use the two arcs that correspond to the angle and its vertical angle—not just any two arcs.</p><div class="card mint"><b>Remember:</b><p>The intersection point is inside the circle, and the two chords cross at that point.</p></div></div><div class="visual">${circleDiagram('chords')}<div class="caption">The marked arcs correspond to a pair of vertical angles.</div></div></div>`},
+{title:"Let's Solve!",section:"Section 2 • Intersecting lines and angles",html:`<div class="kicker">Section 2 • Intersecting Lines and Angles</div><h2>Let's Solve!</h2><div class="grid2"><div><div class="card yellow"><h3>Given</h3><p>First intercepted arc = 200°</p><p>Second intercepted arc = 80°</p><h3 style="margin-top:12px">Find</h3><p>The angle formed by the intersecting chords.</p></div><div class="steps"><div class="step">m∠ = ½(200° + 80°)</div><div class="step">m∠ = ½(280°)</div><div class="step">m∠ = 140°</div></div><div class="answer">Final Answer: 140°</div></div><div class="visual">${circleDiagram('chords')}<div class="caption">The two intercepted arcs shown are 200° and 80°.</div></div></div>`},
+{title:"When Two Secants Meet Outside a Circle",section:"Section 2 • Intersecting lines and angles",html:`<div class="kicker">Section 2 • Intersecting Lines and Angles</div><h2>When Two Secants Meet Outside a Circle</h2><div class="grid2"><div><p>When two secants intersect outside a circle, the measure of the exterior angle is one-half the difference of the measures of the intercepted arcs.</p><div class="formula">m∠ = ½(Larger Arc − Smaller Arc)</div><ul><li>A secant intersects a circle at two points.</li><li>The exterior angle is formed outside the circle.</li><li>The larger and smaller intercepted arcs determine the angle.</li></ul></div><div class="visual">${circleDiagram('secants')}<div class="caption">Both secants begin at the same exterior point.</div></div></div>`},
+{title:"Let's Find the Exterior Angle!",section:"Section 2 • Intersecting lines and angles",html:`<div class="kicker">Section 2 • Intersecting Lines and Angles</div><h2>Let's Find the Exterior Angle!</h2><div class="grid2"><div><div class="card yellow"><h3>Given</h3><p>Larger intercepted arc = 200°</p><p>Smaller intercepted arc = 80°</p><h3 style="margin-top:12px">Find</h3><p>The exterior angle.</p></div><div class="steps"><div class="step">m∠ = ½(200° − 80°)</div><div class="step">m∠ = ½(120°)</div><div class="step">m∠ = 60°</div></div><div class="answer">Final Answer: 60°</div></div><div class="visual">${circleDiagram('secants')}<div class="caption">The larger arc is 200° and the smaller arc is 80°.</div></div></div>`},
+{title:"Finding Missing Chord Lengths",section:"Section 3 • Chords, secants, and tangents",html:`<div class="kicker">Section 3 • Chords, Secants, and Tangents</div><h2>Finding Missing Chord Lengths</h2><p>When two chords intersect inside a circle, the product of the segments of one chord equals the product of the segments of the other chord.</p><div class="grid2"><div><div class="formula">AE × EB = CE × ED</div><p><b>Worked Example</b></p><p>AE = 4 cm, EB = 6 cm, CE = 3 cm, and ED = x.</p><div class="steps"><div class="step">4 × 6 = 3 × x</div><div class="step">24 = 3x</div><div class="step">x = 24 ÷ 3</div></div><div class="answer">Final Answer: x = 8 cm</div></div><div class="visual">${circleDiagram('chords')}<div class="caption">The two chord segments on each line are multiplied.</div></div></div>`},
+{title:"Finding Lengths Using Two Secants",section:"Section 3 • Chords, secants, and tangents",html:`<div class="kicker">Section 3 • Chords, Secants, and Tangents</div><h2>Finding Lengths Using Two Secants</h2><p>When two secants are drawn from the same exterior point, the product of the external segment and the entire secant is equal for both secants.</p><div class="formula">PA × PB = PC × PD</div><div class="grid2"><div class="card blue"><h3>Read the labels carefully</h3><ul><li>P is the exterior point.</li><li>A and C are the nearer intersection points.</li><li>B and D are the farther intersection points.</li><li>PB and PD are the entire lengths of their respective secants.</li></ul></div><div class="visual">${circleDiagram('secants')}<div class="caption">Each product uses an external segment multiplied by its whole secant.</div></div></div><div class="callout">Do not substitute an internal segment for the entire secant length.</div>`},
+{title:"When a Tangent and a Secant Meet",section:"Section 3 • Chords, secants, and tangents",html:`<div class="kicker">Section 3 • Chords, Secants, and Tangents</div><h2>When a Tangent and a Secant Meet</h2><p>When a tangent and a secant are drawn from the same exterior point, the square of the tangent length equals the product of the external segment and the entire secant.</p><div class="formula">PT² = PA × PB</div><div class="grid2"><div><p><b>Given:</b> Tangent length = 12 cm; external secant segment = 9 cm; entire secant length = x.</p><div class="steps"><div class="step">12² = 9x</div><div class="step">144 = 9x</div><div class="step">x = 144 ÷ 9</div></div><div class="answer">Final Answer: x = 16 cm</div></div><div class="visual">${circleDiagram('tangent')}<div class="caption">The tangent and secant share the same exterior point.</div></div></div>`},
+{title:"A Tangent Meets the Radius at a Right Angle",section:"Section 3 • Chords, secants, and tangents",html:`<div class="kicker">Section 3 • Chords, Secants, and Tangents</div><h2>A Tangent Meets the Radius at a Right Angle</h2><div class="grid2"><div><p>A tangent to a circle is perpendicular to the radius drawn to the point of tangency.</p><div class="formula">Radius ⟂ Tangent</div><div class="formula">Angle = 90°</div><p>The tangent touches the circle at exactly one point. The radius drawn to that point forms a right angle with the tangent line.</p><div class="callout">This relationship is useful when designing a pathway that just touches a circular fountain.</div></div><div class="visual">${circleDiagram('tangent')}<div class="caption">The right-angle marker identifies the 90° angle at the point of tangency.</div></div></div>`},
+{title:"What Is a Sector?",section:"Section 4 • Sectors and segments",html:`<div class="kicker">Section 4 • Sectors and Segments</div><h2>What Is a Sector?</h2><div class="grid2"><div><p>A sector is a region of a circle enclosed by two radii and the included arc.</p><div class="card pink"><h3>Think of a slice of pizza!</h3><p>The two straight sides are radii, and the curved edge is an arc.</p></div><ul><li>The central angle determines how much of the circle the sector occupies.</li><li>A complete circle measures 360°.</li><li>The area of a sector is a fraction of the area of the whole circle.</li></ul></div><div class="visual">${circleDiagram('sector')}<div class="caption">The shaded sector is bounded by two radii and the included arc.</div></div></div>`},
+{title:"Finding the Area of a Sector",section:"Section 4 • Sectors and segments",html:`<div class="kicker">Section 4 • Sectors and Segments</div><h2>Finding the Area of a Sector</h2><div class="formula">A = (θ / 360°) × πr²</div><div class="grid2"><div><p><b>A</b> = area of the sector</p><p><b>θ</b> = central angle</p><p><b>r</b> = radius</p><p><b>π</b> ≈ 3.14</p><p>The ratio θ/360° tells us what fraction of the entire circle is occupied by the sector.</p></div><div class="visual">${circleDiagram('sector')}<div class="caption">A 90° sector is one-fourth of the circle.</div></div></div><div class="card yellow" style="margin-top:10px"><h3>Worked Example</h3><p>A circular garden has a radius of 6 m and a central angle of 90°. Find its area.</p><div class="steps"><div class="step">A = (90° / 360°) × π(6)²</div><div class="step">A = ¼ × 36π = 9π</div><div class="step">A ≈ 9 × 3.14 = 28.26 m²</div></div><div class="answer">Final Answer: 28.26 m²</div></div>`},
+{title:"What Is a Segment?",section:"Section 4 • Sectors and segments",html:`<div class="kicker">Section 4 • Sectors and Segments</div><h2>What Is a Segment?</h2><p>A segment is a region of a circle bounded by a chord and its corresponding arc.</p><div class="grid2"><div class="card pink"><h3>Minor Segment</h3><p>The smaller region between a chord and its minor arc.</p></div><div class="card blue"><h3>Major Segment</h3><p>The larger region between a chord and its major arc.</p></div></div><div class="visual" style="margin-top:12px">${circleDiagram('segment')}<div class="caption">The chord divides the circle into a minor segment and a major segment.</div></div><div class="callout">Sector vs. Segment: A sector is bounded by two radii and an arc. A segment is bounded by a chord and an arc.</div>`},
+{title:"Finding the Area of a Minor Segment",section:"Section 4 • Sectors and segments",html:`<div class="kicker">Section 4 • Sectors and Segments</div><h2>Finding the Area of a Minor Segment</h2><div class="formula">Minor Segment = Sector − Triangle</div><div class="grid2"><div><p><b>Given:</b> Radius = 10 cm; central angle = 90°.</p><div class="steps"><div class="step">1. Sector: (90° / 360°) × π(10)² = 25π ≈ 78.5 cm²</div><div class="step">2. Triangle: ½ × 10 × 10 = 50 cm²</div><div class="step">3. Minor segment: 78.5 − 50 = 28.5 cm²</div></div><div class="answer">Final Answer: 28.5 cm²</div></div><div class="visual">${circleDiagram('sector')}<div class="caption">The minor segment is the sector region left after removing the triangle formed by the two radii and chord.</div></div></div><p class="small">The two radii form a right triangle with legs measuring 10 cm each.</p>`},
+{title:"Finding the Area of a Major Segment",section:"Section 4 • Sectors and segments",html:`<div class="kicker">Section 4 • Sectors and Segments</div><h2>Finding the Area of a Major Segment</h2><div class="formula">Major Segment = Circle − Minor Segment</div><div class="grid2"><div><p>The area of a major segment is the difference between the area of the entire circle and the area of the minor segment.</p><div class="card yellow"><h3>Given</h3><p>Area of entire circle = 314 cm²</p><p>Area of minor segment = 28.5 cm²</p></div><div class="steps"><div class="step">Major Segment Area = 314 − 28.5</div><div class="step">Major Segment Area = 285.5 cm²</div></div><div class="answer">Final Answer: 285.5 cm²</div></div><div class="visual">${circleDiagram('segment')}<div class="caption">The major segment is the larger region bounded by the chord and major arc.</div></div></div>`},
+{title:"Let's Connect Mathematics to the Park!",section:"Section 5 • Applying mathematics to the park",html:`<div class="kicker">Section 5 • Applying Mathematics to the Park</div><h2>Let's Connect Mathematics to the Park!</h2><div class="grid2"><div class="visual">${parkSVG(true)}</div><div class="grid2" style="gap:9px"><div class="card blue"><h3>1. Central Fountain</h3><p>Circle, radius, and diameter.</p></div><div class="card pink"><h3>2. Sector Garden</h3><p>Central angles and sector area.</p></div><div class="card yellow"><h3>3. Landscaped Segment</h3><p>Minor/major segment; sector minus triangle.</p></div><div class="card mint"><h3>4. Intersecting Pathways</h3><p>Secant angle relationships and secant length theorem.</p></div><div class="card blue" style="grid-column:1/-1"><h3>5. Tangent Pathway</h3><p>Tangent-radius relationship and tangent-secant theorem when appropriate.</p></div></div></div>`},
+{title:"Your Circle Mathematics Toolkit",section:"Section 5 • Applying mathematics to the park",html:`<div class="kicker">Section 5 • Formula Review</div><h2>Your Circle Mathematics Toolkit</h2><div class="formula-list"><div class="card blue"><h3>Angles</h3><p>Inscribed angle</p><div class="formula">½ × arc</div><p>Central angle</p><div class="formula">= intercepted arc</div><p>Chords inside</p><div class="formula">½(sum of arcs)</div><p>Secants outside</p><div class="formula">½(difference)</div></div><div class="card pink"><h3>Lengths</h3><p>Intersecting chords</p><div class="formula">AE·EB = CE·ED</div><p>Two secants</p><div class="formula">PA·PB = PC·PD</div><p>Tangent-secant</p><div class="formula">PT² = PA·PB</div><p>Tangent ⟂ radius</p><div class="formula">90°</div></div><div class="card mint"><h3>Areas</h3><p>Circle</p><div class="formula">A = πr²</div><p>Sector</p><div class="formula">A = (θ/360°)πr²</div><p>Minor segment</p><div class="formula">Sector − Triangle</div><p>Major segment</p><div class="formula">Circle − Minor</div></div></div>`},
+{title:"Now, Think Like a Park Designer!",section:"Section 5 • Design thinking challenge",html:`<div class="kicker">Section 5 • Design Thinking Challenge</div><h2>Now, Think Like a Park Designer!</h2><p>You are part of the team designing the community park. Your design must include a circular fountain, a sector-shaped garden, a segment-shaped landscaped area, two intersecting pathways, and a tangent pathway touching the fountain.</p><div class="grid2"><div class="visual">${parkSVG(false)}<div class="caption">Use the park layout to guide your discussion. Identify each feature.</div></div><div><div class="question-card"><ol><li>Which circle theorem can help determine the angle between two pathways?</li><li>Which theorem can help find an unknown pathway length?</li><li>How can we calculate the area of the garden?</li><li>How can we calculate the area of the landscaped segment?</li><li>Why is the tangent perpendicular to the radius at the point of tangency?</li></ol></div><div class="callout">Discuss your reasoning with a partner. Be ready to explain which theorem or formula you selected.</div></div></div><p class="small">Discussion slide: answers are intentionally not displayed.</p>`},
+{title:"Mathematics Makes the Design Possible!",section:"Closing",html:`<div class="hero"><div><div class="kicker">Math10Nik • Closing</div><h2>Mathematics Makes the Design Possible!</h2><p class="subtitle">“Every angle, pathway, garden, and landscaped space has a mathematical story.”</p><div class="card blue"><ul><li>Circle theorems help us understand angles.</li><li>Chord, secant, and tangent relationships help us determine lengths.</li><li>Sector and segment formulas help us calculate areas.</li><li>Mathematics allows us to create accurate and practical designs.</li></ul></div><div class="callout">Think Mathematically. Design Creatively. Build Accurately.</div></div><div class="visual">${parkSVG(true)}</div></div>`}
+];
+const slideEl=document.getElementById('slide'),counter=document.getElementById('counter'),progress=document.getElementById('progress');
+const prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn');
+let current=0;
+function render(){
+ const s=slides[current]; slideEl.innerHTML=s.html;
+ counter.textContent=`${current+1} / ${slides.length}`;
+ progress.style.width=`${(current+1)/slides.length*100}%`;
+ prev.disabled=current===0;next.disabled=current===slides.length-1;
+ document.querySelectorAll('.thumb').forEach((b,i)=>b.classList.toggle('active',i===current));
+ slideEl.scrollTop=0;
+}
+function go(i){current=Math.max(0,Math.min(slides.length-1,i));render();document.getElementById('overview').classList.remove('open')}
+prev.addEventListener('click',()=>go(current-1));next.addEventListener('click',()=>go(current+1));
+document.getElementById('overviewBtn').addEventListener('click',()=>document.getElementById('overview').classList.add('open'));
+document.getElementById('closeOverview').addEventListener('click',()=>document.getElementById('overview').classList.remove('open'));
+document.getElementById('fullscreenBtn').addEventListener('click',async()=>{
+ try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){document.getElementById('overview').classList.remove('open');return}
+ if(document.getElementById('overview').classList.contains('open'))return;
+ if(['ArrowRight',' '].includes(e.key)){e.preventDefault();go(current+1)}
+ if(e.key==='ArrowLeft'){e.preventDefault();go(current-1)}
+ if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);
+});
+const thumbs=document.getElementById('thumbs');
+slides.forEach((s,i)=>{const b=document.createElement('button');b.className='thumb';b.innerHTML=`<b>SLIDE ${i+1}</b><span>${s.title}</span>`;b.addEventListener('click',()=>go(i));thumbs.appendChild(b)});
+render();
+</script>
+</body>
+</html>
