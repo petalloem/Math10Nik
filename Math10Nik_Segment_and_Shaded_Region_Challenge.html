@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math10Nik | Segment and Shaded Region Challenge</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Press+Start+2P&display=swap');
+:root{--blue:#bfe8f5;--blue2:#e8f7fc;--pink:#f9dce8;--yellow:#fff0b8;--mint:#d9f2e4;--navy:#26364a;--ink:#35445a;--white:#fffdfb;--line:#d8e5eb;--good:#287a56;--bad:#b84c63}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eaf8fc,#fff1f6 55%,#fff9e8);font-family:Nunito, sans-serif;color:var(--ink);min-height:100vh;padding:22px}
+.wrap{max-width:1000px;margin:auto}.top{background:var(--white);border:3px solid var(--navy);border-radius:18px;box-shadow:7px 7px 0 var(--blue);padding:22px;text-align:center;position:relative;overflow:hidden}
+.pixel{font-family:'Press Start 2P',monospace;line-height:1.7;color:var(--navy)}.top h1{font-size:clamp(16px,2.7vw,25px);margin:10px 0}.sub{font-weight:800;color:#65758a}.mascot{font-size:42px;margin:4px auto 8px;display:inline-block;background:var(--yellow);border:3px solid var(--navy);border-radius:14px;padding:7px 15px}
+.panel{background:var(--white);border:2px solid var(--line);border-radius:18px;padding:22px;margin-top:18px;box-shadow:0 5px 0 rgba(38,54,74,.07)}
+h2{font-size:20px;color:var(--navy);margin:0 0 12px}.instructions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}.instruction{background:var(--blue2);border-radius:12px;padding:11px;font-weight:700}.instruction:nth-child(2){background:#fff3f7}.instruction:nth-child(3){background:#fff9e8}.instruction:nth-child(4){background:#effaf3}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.field label{display:block;font-weight:900;margin-bottom:6px}.field input,.answer,.work{width:100%;border:2px solid #cbdce5;border-radius:11px;padding:12px;font:700 16px Nunito;color:var(--navy);background:white;outline:none}.field input:focus,.answer:focus,.work:focus{border-color:#6abbd7;box-shadow:0 0 0 3px #dff4fb}.progressrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:900}.bar{height:12px;background:#edf1f4;border-radius:20px;overflow:hidden;margin:10px 0 18px}.barfill{height:100%;width:0;background:linear-gradient(90deg,#8ed3e8,#f3b9d0);transition:width .3s}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.tag{background:var(--yellow);border:1px solid #efd98b;border-radius:30px;padding:6px 12px;font-size:13px;font-weight:900}.qtitle{font-size:23px;font-weight:900;color:var(--navy);margin:12px 0}.problem{background:#f2faff;border-left:5px solid #8dcfe4;padding:16px;border-radius:12px;font-size:18px;font-weight:800;line-height:1.55}.formula{background:#fff8e2;padding:12px;border-radius:10px;margin-top:12px;font-weight:800}.answerrow{display:flex;align-items:center;gap:10px;margin-top:16px}.answer{max-width:300px;font-size:20px}.unit{font-weight:900;font-size:19px;color:var(--navy)}.work{min-height:74px;resize:vertical;margin-top:12px}.hint{font-size:13px;color:#6b7a8b;font-weight:700;margin-top:7px}
+button{border:0;border-radius:12px;padding:12px 18px;font:900 15px Nunito;cursor:pointer;transition:.15s;box-shadow:0 4px 0 rgba(38,54,74,.17)}button:hover{transform:translateY(-2px)}button:active{transform:translateY(2px);box-shadow:none}.primary{background:var(--blue);color:var(--navy);border:2px solid #75bfd5}.secondary{background:var(--pink);color:var(--navy);border:2px solid #e8b5ca}.download{background:var(--mint);color:#24563f;border:2px solid #9ed8b6}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.feedback{display:none;margin-top:15px;padding:14px;border-radius:12px;font-weight:800;line-height:1.5}.feedback.good{display:block;background:#e8f7ee;color:#216344;border:1px solid #a8d9bb}.feedback.bad{display:block;background:#fff0f2;color:#9c3c52;border:1px solid #efbdc8}.hidden{display:none!important}.resultscore{font-size:42px;font-weight:1000;color:var(--navy)}.resultcard{background:#f2faff;border-radius:14px;padding:16px;margin:10px 0}.resultitem{padding:12px 0;border-bottom:1px dashed #d4e0e7}.resultitem:last-child{border:0}.small{font-size:13px;color:#718096;font-weight:700}.footer{text-align:center;padding:20px;font-size:12px;font-weight:800;color:#748195}
+@media(max-width:600px){body{padding:10px}.panel{padding:15px}.profile{grid-template-columns:1fr}.answerrow{align-items:flex-start;flex-direction:column}.answer{max-width:100%}.pixel{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="mascot" aria-label="circle and geometry mascot">◒</div>
+  <div class="pixel">MATH10NIK · MATH LAB</div>
+  <h1 class="pixel">SEGMENT AND SHADED<br>REGION CHALLENGE</h1>
+  <div class="sub">Five questions • Circle geometry • Show what you know!</div>
+</header>
+
+<section class="panel">
+  <h2>🎯 Objective</h2>
+  <p>Calculate the areas of <b>minor segments, major segments, sectors, and shaded regions</b> using the appropriate area formulas.</p>
+  <div class="instructions">
+    <div class="instruction">① Answer one question at a time.</div>
+    <div class="instruction">② Identify the region being asked for.</div>
+    <div class="instruction">③ Enter your numerical answer and show your solution.</div>
+    <div class="instruction">④ Check your answer and read the explanation.</div>
+  </div>
+  <div class="profile">
+    <div class="field"><label for="studentName">Student's complete name</label><input id="studentName" autocomplete="name" placeholder="Enter your complete name"></div>
+    <div class="field"><label for="studentSection">Section</label><input id="studentSection" placeholder="e.g., MathEd202"></div>
+  </div>
+</section>
+
+<section class="panel" id="quizPanel">
+  <div class="progressrow"><span id="qCounter">QUESTION 1 OF 5</span><span id="scoreLive">Score: 0 / 5</span></div>
+  <div class="bar"><div class="barfill" id="barFill"></div></div>
+  <div id="questionArea"></div>
+  <div class="buttons">
+    <button class="primary" id="checkBtn" type="button">Check Answer ✓</button>
+    <button class="secondary hidden" id="nextBtn" type="button">Next Question →</button>
+  </div>
+  <div id="feedback" class="feedback" aria-live="polite"></div>
+</section>
+
+<section class="panel hidden" id="resultsPanel">
+  <div class="pixel">CHALLENGE COMPLETE!</div>
+  <h2 style="margin-top:12px">Your Results</h2>
+  <div class="resultcard">
+    <div class="small">FINAL SCORE</div>
+    <div class="resultscore" id="finalScore">0 / 5</div>
+    <div id="resultMessage" style="font-weight:900"></div>
+  </div>
+  <div id="resultDetails"></div>
+  <p><b>Your result files are ready.</b> Download your results to keep a copy or submit it to your teacher.</p>
+  <div class="buttons">
+    <button class="download" id="csvBtn" type="button">⬇ Download Results (.CSV)</button>
+    <button class="download" id="txtBtn" type="button">⬇ Download Detailed Report (.TXT)</button>
+    <button class="secondary" id="retryBtn" type="button">Try Again ↻</button>
+  </div>
+  <p class="small">This activity does not print results. Your downloads are saved to your device.</p>
+</section>
+<div class="footer">Math10Nik · Grade 10 Mathematics · Keep learning, one circle at a time!</div>
+</div>
+<script>
+const PI=3.14;
+const questions=[
+ {kind:"SECTOR AREA",title:"A Quarter-Circle Sector",prompt:"A circular plate has a radius of 6 cm. A sector has a central angle of 90°. Find the area of the sector.",formula:"Sector area = (θ ÷ 360°) × πr². Use π = 3.14.",answer:28.26,unit:"cm²",explain:"A = (90 ÷ 360) × 3.14 × 6² = ¼ × 113.04 = 28.26 cm²."},
+ {kind:"MINOR SEGMENT",title:"The Smaller Segment",prompt:"A circle has a radius of 10 cm and a central angle of 90°. The triangle formed by the two radii and the chord is a right triangle with legs 10 cm and 10 cm. Find the area of the minor segment.",formula:"Minor segment = sector area − triangle area. Use π = 3.14.",answer:28.5,unit:"cm²",explain:"Sector = (90 ÷ 360) × 3.14 × 10² = 78.5 cm². Triangle = ½ × 10 × 10 = 50 cm². Minor segment = 78.5 − 50 = 28.5 cm²."},
+ {kind:"MAJOR SEGMENT",title:"The Larger Segment",prompt:"A circle has a radius of 7 cm. A 90° central angle forms a minor segment. Find the area of the major segment. Use the right triangle area of 24.5 cm².",formula:"Major segment = area of whole circle − area of minor segment. Use π = 3.14.",answer:139.895,unit:"cm²",explain:"Whole circle = 3.14 × 7² = 153.86 cm². Sector = (90 ÷ 360) × 153.86 = 38.465 cm². Minor segment = 38.465 − 24.5 = 13.965 cm². Major segment = 153.86 − 13.965 = 139.895 cm² (about 139.90 cm²)."},
+ {kind:"SHADED REGION",title:"The Three-Quarter Shaded Region",prompt:"A circular garden has a radius of 4 m. A 90° sector is left unshaded. The remaining 270° region is shaded. Find the area of the shaded region.",formula:"Shaded area = (remaining angle ÷ 360°) × πr². Use π = 3.14.",answer:37.68,unit:"m²",explain:"The shaded angle is 360° − 90° = 270°. A = (270 ÷ 360) × 3.14 × 4² = ¾ × 50.24 = 37.68 m²."},
+ {kind:"MAJOR SEGMENT",title:"Find the Major Segment",prompt:"A circle has a radius of 8 cm. A chord forms a 120° minor segment. The triangle inside the sector has an area of 27.71 cm². Find the area of the major segment. Round your answer to the nearest hundredth.",formula:"Major segment = whole circle − (sector − triangle). Use π = 3.14.",answer:161.6833,unit:"cm²",explain:"Whole circle = 3.14 × 8² = 200.96 cm². Sector = (120 ÷ 360) × 200.96 = 66.9867 cm². Minor segment = 66.9867 − 27.71 = 39.2767 cm². Major segment = 200.96 − 39.2767 = 161.6833 cm², which rounds to 161.68 cm². For this item, accept 161.68 within the stated tolerance."}
+];
+let index=0,score=0,results=[];
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[index];$('qCounter').textContent=`QUESTION ${index+1} OF 5`;$('scoreLive').textContent=`Score: ${score} / 5`;$('barFill').style.width=`${index/5*100}%`;
+ $('questionArea').innerHTML=`<div class="qhead"><span class="tag">${q.kind}</span><span class="small">Answers checked with ±0.01 tolerance</span></div><div class="qtitle">${q.title}</div><div class="problem">${q.prompt}</div><div class="formula">💡 ${q.formula}</div><div class="answerrow"><label for="answerInput"><b>Your answer:</b></label><input class="answer" id="answerInput" type="number" inputmode="decimal" step="any" placeholder="Enter numerical answer"><span class="unit">${q.unit}</span></div><div class="hint">Enter the number only. The square unit is shown beside the answer box.</div><label for="workInput" style="display:block;margin-top:15px;font-weight:900">Show your solution (include the square unit):</label><textarea class="work" id="workInput" placeholder="Write your formula, substitution, and final answer with square units..."></textarea>`;
+ $('feedback').className='feedback';$('feedback').textContent='';$('checkBtn').classList.remove('hidden');$('nextBtn').classList.add('hidden');$('answerInput').focus();
+}
+function check(){
+ const raw=$('answerInput').value;if(raw.trim()===''){alert('Please enter a numerical answer first.');return}
+ const val=Number(raw),q=questions[index],correct=Math.abs(val-q.answer)<=0.01;
+ results[index]={question:index+1,title:q.title,category:q.kind,response:val,unit:q.unit,work:$('workInput').value.trim(),correctAnswer:q.answer,correct,explanation:q.explain};
+ if(correct)score++;
+ $('scoreLive').textContent=`Score: ${score} / 5`;$('feedback').className='feedback '+(correct?'good':'bad');
+ $('feedback').innerHTML=(correct?'✓ Correct! Well done!':'✗ Not quite. Keep practicing!')+'<br>'+q.explain;
+ $('checkBtn').classList.add('hidden');$('nextBtn').classList.remove('hidden');$('nextBtn').textContent=index===4?'View My Results →':'Next Question →';
+ $('answerInput').disabled=true;$('workInput').disabled=true;
+}
+function next(){
+ if(index<4){index++;render()}else finish();
+}
+function finish(){
+ $('quizPanel').classList.add('hidden');$('resultsPanel').classList.remove('hidden');$('finalScore').textContent=`${score} / 5`;
+ $('barFill').style.width='100%';
+ $('resultMessage').textContent=score===5?'Perfect score! Excellent work!':score>=3?'Good effort! Review the explanations to strengthen your skills.':'Keep practicing. Review the formulas and try again!';
+ $('resultDetails').innerHTML=results.map((r,i)=>`<div class="resultitem"><b>Q${i+1}. ${r.title}</b> — <span style="color:${r.correct?'#287a56':'#b84c63'}">${r.correct?'Correct':'Incorrect'}</span><br><span class="small">Your answer: ${r.response} ${r.unit} · Correct answer: ${r.correctAnswer.toFixed(2)} ${r.unit}</span></div>`).join('');
+}
+function student(){return {name:$('studentName').value.trim(),section:$('studentSection').value.trim()}}
+function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function safeName(s){return (s||'Student').replace(/[^a-z0-9_-]+/gi,'_').replace(/^_+|_+$/g,'')||'Student'}
+function downloadCSV(){
+ const s=student();const rows=[['Student Name',s.name],['Section',s.section],['Activity','Segment and Shaded Region Challenge'],['Score',`${score}/5`],['Completed',new Date().toLocaleString()],[],['Question','Category','Your Answer','Unit','Correct Answer','Correct?','Written Solution','Explanation']];
+ results.forEach(r=>rows.push([r.question,r.category,r.response,r.unit,r.correctAnswer.toFixed(2),r.correct?'Yes':'No',r.work,r.explanation]));
+ download(`Math10Nik_Segment_Challenge_${safeName(s.name)}.csv`,'\uFEFF'+rows.map(row=>row.map(csvEscape).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+}
+function downloadTXT(){
+ const s=student();let out=`MATH10NIK — SEGMENT AND SHADED REGION CHALLENGE\nStudent: ${s.name||'Not provided'}\nSection: ${s.section||'Not provided'}\nScore: ${score}/5\nCompleted: ${new Date().toLocaleString()}\n\n`;
+ results.forEach(r=>{out+=`QUESTION ${r.question}: ${r.title}\nCategory: ${r.category}\nStudent answer: ${r.response} ${r.unit}\nCorrect answer: ${r.correctAnswer.toFixed(2)} ${r.unit}\nResult: ${r.correct?'CORRECT':'INCORRECT'}\nStudent solution: ${r.work||'No written solution entered.'}\nExplanation: ${r.explanation}\n\n`;});
+ download(`Math10Nik_Segment_Challenge_${safeName(s.name)}_Report.txt`,out,'text/plain;charset=utf-8');
+}
+$('checkBtn').addEventListener('click',check);$('nextBtn').addEventListener('click',next);$('csvBtn').addEventListener('click',downloadCSV);$('txtBtn').addEventListener('click',downloadTXT);
+$('retryBtn').addEventListener('click',()=>{index=0;score=0;results=[];$('resultsPanel').classList.add('hidden');$('quizPanel').classList.remove('hidden');render()});
+render();
+</script>
+</body>
+</html>
